@@ -119,3 +119,19 @@ Per fare in modo che le applicazioni di terze parti (es. **AABrowser**) vengano 
 - `AppManagerActivity.kt`: Verifica e reinstallazione di app singole e split (tramite compattazione `.apks`).
 - `UpdateChecker.kt`: Controllo aggiornamenti GitHub, download diretto APK e avvio installazione immediato.
 - `KingInstaller.md` & `PROJECT_MEMORY.md` & `PROJECT_MEMORY_ARCHIVE.md` & `CLAUDE.md` & `AGENTS.md`: Specifiche tecniche, memoria/changelog recente, archivio storico e linee guida operative per agenti.
+
+## 5. Release Changelog Generation Standard
+
+When tasked with creating release updates, strictly follow this format:
+
+- **Bi-lingual**: Provide notes in **Italian (🇮🇹)** first, followed by **English (🇬🇧)**.
+- **Donation Section**: End EVERY release note in both languages with styled clickable Markdown links (do NOT output raw URLs in text):
+
+````markdown
+# ☕ Supporta il Progetto / Support the Project
+
+Se ti piace usare l'applicazione e desideri supportare lo sviluppo, puoi farlo tramite i seguenti link:
+
+- **[Dona tramite PayPal](https://www.paypal.com/paypalme/FCaronte/4)**
+- **[Offrimi un Caffè (Buy Me a Coffee)](http://buymeacoffee.com/fcaronte)**
+````
