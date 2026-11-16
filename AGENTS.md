@@ -15,13 +15,28 @@ Le specifiche tecniche complete stanno in **`KingInstaller.md`**. Qui ci sono so
 ## Workflow (sempre)
 
 - **Un commit per ogni fix diverso.** Niente commit "misti": ogni correzione o feature logicamente distinta ha il suo commit, con messaggio chiaro in italiano.
-- **Non committare né pushare** se l'utente non lo chiede esplicitamente.
+- **Non committare né pushare** se l'utente non lo chiede esplicitamente. Le regole sui remoti sono nella sezione seguente.
 - **Se sei sul branch principale (`master`)**, valuta prima di lavorare su un branch dedicato quando la modifica è non banale.
 - **Compila prima di committare:**
   - `./gradlew :app:compileDebugKotlin --offline` deve uscire con codice 0.
   - Per modifiche alle stringhe, valida anche `./gradlew :app:processDebugResources --offline`.
 - **Rispondi e commenta il codice in italiano.**
 - **Non versionare file locali.** `local.properties` (percorso SDK della macchina) è nel `.gitignore`: non va mai aggiunto al repo. Su una macchina nuova basta impostare `ANDROID_HOME` oppure lasciare che Android Studio lo generi.
+
+## Remoti e pubblicazione
+
+Il repo ha due remoti, entrambi con utente `fcaronte`:
+
+| Remoto | URL | Ruolo |
+|---|---|---|
+| `gitea` | `https://gitea.fcaronte.duckdns.org/fcaronte/KingInstaller.git` | **Predefinito** (`remote.pushDefault`) |
+| `github` | `https://github.com/fcaronte/KingInstaller.git` | Solo su autorizzazione esplicita |
+
+Regole:
+- **Push automatico solo su `gitea`**, il remoto predefinito. Si può fare dopo i commit, senza chiedere conferma.
+- **Mai pushare su `github` di propria iniziativa.** Si pubblica lì solo quando l'utente autorizza esplicitamente, al momento del rilascio dell'aggiornamento.
+- Un'autorizzazione dell'utente vale solo per l'azione richiesta, non per i push successivi.
+- Non usare `origin`: il remoto si chiama `gitea`.
 
 ## Memoria di progetto: `PROJECT_MEMORY.md` e archivio
 
