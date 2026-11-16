@@ -22,6 +22,11 @@
     <string name="none">لا شيء</string>
     <string name="device_not_rooted">لا يمكن التفعيل، الجهاز ليس به روت (Root)</string>
     <string name="shizuku_not_available">لا يمكن التفعيل، Shizuku لا يعمل أو لم يتم الترخيص له</string>
+    <string name="shizuku_denied_title">تم رفض إذن Shizuku</string>
+    <string name="shizuku_denied_message">يقوم Shizuku بحظر KingInstaller ولم يعد يعرض طلب الإذن. افتح Shizuku وانتقل إلى التطبيقات المصرّح لها واسمح لـ KingInstaller.</string>
+    <string name="shizuku_open_manager">فتح Shizuku</string>
+    <string name="shizuku_outdated">إصدار Shizuku قديم جدًا: قم بتحديث Shizuku لاستخدام هذه الطريقة</string>
+    <string name="shizuku_waiting">Shizuku لا يعمل بعد. شغّله وسيظهر طلب الإذن تلقائيًا</string>
     <string name="missing_google_package_installer">تحذير: مثبت حزم جوجل غير مثبت على جهازك، ولن تعمل طريقة KingInstaller</string>
     <string name="google_package_installer_is_installed">يتم استخدام مثبت حزم جوجل على جهازك، لذا يجب عليك استخدام طريقة KingInstaller بدون روت</string>
     <string name="root_method_warning">تحذير! يجب عليك استخدام طريقة بدون روت لأن لديك مثبت حزم جوجل. تتطلب طريقة الروت خطوات أخرى لجعل التطبيقات المخصصة تعمل، اقرأ ملف README على صفحة GitHub لمزيد من المعلومات. إذا كنت تريد تجربة وضع الروت، حدد هذا المربع مرة أخرى.</string>

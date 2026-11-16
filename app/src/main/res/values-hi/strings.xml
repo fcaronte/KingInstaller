@@ -22,6 +22,11 @@
     <string name="none">कोई नहीं</string>
     <string name="device_not_rooted">सक्षम नहीं किया जा सकता, डिवाइस रूटेड नहीं है</string>
     <string name="shizuku_not_available">सक्षम नहीं किया जा सकता, Shizuku नहीं चल रहा है या अधिकृत नहीं है</string>
+    <string name="shizuku_denied_title">Shizuku अनुमति अस्वीकृत</string>
+    <string name="shizuku_denied_message">Shizuku KingInstaller को ब्लॉक कर रहा है और अब अनुमति का अनुरोध नहीं दिखाता। Shizuku खोलें, अधिकृत ऐप्स में जाएँ और KingInstaller को अनुमति दें।</string>
+    <string name="shizuku_open_manager">Shizuku खोलें</string>
+    <string name="shizuku_outdated">Shizuku का संस्करण बहुत पुराना है: इस विधि का उपयोग करने के लिए Shizuku अपडेट करें</string>
+    <string name="shizuku_waiting">Shizuku अभी चल नहीं रहा है। इसे शुरू करें और अनुमति का अनुरोध अपने आप दिखाई देगा</string>
     <string name="missing_google_package_installer">चेतावनी: आपके डिवाइस पर Google पैकेज इंस्टॉलर स्थापित नहीं है</string>
     <string name="google_package_installer_is_installed">आपके डिवाइस पर Google पैकेज इंस्टॉलर का उपयोग किया जाता है</string>
     <string name="root_method_warning">चेतावनी! आपको गैर-रूट विधि का उपयोग करना चाहिए क्योंकि आपके पास Google पैकेज इंस्टॉलर है।</string>

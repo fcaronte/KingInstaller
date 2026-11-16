@@ -40,6 +40,77 @@ object ShizukuUtils {
         Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED
     } catch (_: Exception) { false }
 
+    /** Stato del permesso Shizuku: distingue i casi in cui il dialogo di sistema NON comparirebbe. */
+    enum class PermissionState {
+        /** Shizuku non è in esecuzione (o il binder non è ancora arrivato). */
+        UNAVAILABLE,
+        /** Versione di Shizuku precedente alla v11: l'API di permesso runtime non è supportata. */
+        OUTDATED,
+        /** Permesso già concesso. */
+        GRANTED,
+        /** L'utente ha negato "per sempre": `requestPermission` non mostra più nulla. */
+        DENIED_PERMANENT,
+        /** Il permesso può essere richiesto e comparirà il dialogo. */
+        REQUESTABLE
+    }
+
+    fun permissionState(): PermissionState = try {
+        when {
+            !isShizukuAvailable() -> PermissionState.UNAVAILABLE
+            Shizuku.isPreV11() -> PermissionState.OUTDATED
+            Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED -> PermissionState.GRANTED
+            Shizuku.shouldShowRequestPermissionRationale() -> PermissionState.DENIED_PERMANENT
+            else -> PermissionState.REQUESTABLE
+        }
+    } catch (e: Throwable) {
+        Log.w("ShizukuUtils", "permissionState fallito", e)
+        PermissionState.UNAVAILABLE
+    }
+
+    /** Richiede il permesso senza mai propagare eccezioni (binder morto durante la richiesta, ecc.). */
+    fun requestPermissionSafe(requestCode: Int): Boolean = try {
+        Shizuku.requestPermission(requestCode)
+        true
+    } catch (e: Throwable) {
+        Log.e("ShizukuUtils", "requestPermission fallito", e)
+        false
+    }
+
+    private const val SHIZUKU_API_PERMISSION = "moe.shizuku.manager.permission.API_V23"
+    // Package noti delle varianti (ufficiale, Shizuku Next/Plus, build dev): ripiego se il
+    // rilevamento tramite permesso non trova nulla.
+    private val KNOWN_MANAGER_PACKAGES = listOf(
+        "moe.shizuku.privileged.api",
+        "moe.shizuku.manager",
+        "moe.shizuku.manager.dev"
+    )
+
+    /**
+     * Package dell'app manager di Shizuku installata, qualunque variante (ufficiale, Shizuku Next,
+     * fork): è l'app che dichiara il permesso `API_V23`. Ripiega sui package noti delle varianti.
+     */
+    fun findManagerPackage(context: Context): String? {
+        val pm = context.packageManager
+        val declaring = try {
+            pm.getPermissionInfo(SHIZUKU_API_PERMISSION, 0).packageName
+        } catch (_: Exception) { null }
+        return (listOfNotNull(declaring) + KNOWN_MANAGER_PACKAGES)
+            .firstOrNull { it != context.packageName && pm.getLaunchIntentForPackage(it) != null }
+    }
+
+    /** Apre l'app manager di Shizuku (se installata). Ritorna false se non c'è nulla da aprire. */
+    fun openManager(context: Context): Boolean {
+        val intent = findManagerPackage(context)?.let { context.packageManager.getLaunchIntentForPackage(it) }
+            ?: return false
+        return try {
+            context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            true
+        } catch (e: Exception) {
+            Log.e("ShizukuUtils", "openManager fallito", e)
+            false
+        }
+    }
+
     object InstallationState {
         @Volatile
         var isFocusLost = false

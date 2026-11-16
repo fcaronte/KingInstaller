@@ -22,6 +22,11 @@
     <string name="none">无</string>
     <string name="device_not_rooted">无法启用，设备未获得 Root</string>
     <string name="shizuku_not_available">无法启用，Shizuku 未运行或未授权</string>
+    <string name="shizuku_denied_title">Shizuku 权限被拒绝</string>
+    <string name="shizuku_denied_message">Shizuku 正在阻止 KingInstaller，且不再显示权限请求。请打开 Shizuku，进入已授权应用列表并允许 KingInstaller。</string>
+    <string name="shizuku_open_manager">打开 Shizuku</string>
+    <string name="shizuku_outdated">Shizuku 版本过旧：请更新 Shizuku 以使用此方法</string>
+    <string name="shizuku_waiting">Shizuku 尚未运行。启动后将自动弹出权限请求</string>
     <string name="missing_google_package_installer">警告：你的设备未安装 Google Package Installer，因此 KingInstaller 方法无法使用</string>
     <string name="google_package_installer_is_installed">你的设备正在使用 Google Package Installer，因此应使用非 Root 的 KingInstaller 方法</string>
     <string name="root_method_warning">警告！因为你有 Google Package Installer，应使用非 Root 方法。Root 方法还需要额外步骤才能让自定义应用正常工作，请阅读 GitHub 上的 README 了解详情。如果仍想尝试 Root 模式，请再次勾选此选项</string>

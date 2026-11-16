@@ -21,6 +21,11 @@
     <string name="none">None</string>
     <string name="device_not_rooted">Can\'t enable, device is not Rooted</string>
     <string name="shizuku_not_available">Can\'t enable, Shizuku is not running or authorized</string>
+    <string name="shizuku_denied_title">Shizuku permission denied</string>
+    <string name="shizuku_denied_message">Shizuku is blocking KingInstaller and no longer shows the permission request. Open Shizuku, go to the authorized apps and allow KingInstaller.</string>
+    <string name="shizuku_open_manager">Open Shizuku</string>
+    <string name="shizuku_outdated">Shizuku version is too old: update Shizuku to use this method</string>
+    <string name="shizuku_waiting">Shizuku is not running yet. Start it and the permission request will appear automatically</string>
     <string name="missing_google_package_installer">WARNING,ON YOUR DEVICE THE GOOGLE PACKAGE INSTALLER IS NOT INSTALLED AND SO KINGINSTALLER METHOD CAN\'T WORK</string>
     <string name="google_package_installer_is_installed">GOOGLE PACKAGE INSTALLER IS USED ON YOUR DEVICE AND SO YOU SHOULD USE NO ROOT KINGINSTALLER METHOD</string>
     <string name="root_method_warning">WARNING! You should use the NON Root method because you have Google Package Installer. Root method need other step to make custom app to work, read the README on GitHub page to get more info. If you want to try Root mode, select again this checkbox</string>

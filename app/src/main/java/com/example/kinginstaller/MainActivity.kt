@@ -146,6 +146,7 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this, R.string.shizuku_authorized, Toast.LENGTH_SHORT).show()
             } else {
                 shizukuTrickEnabled = false
+                shizukuEnablePending = false
                 Shizuku.removeBinderReceivedListener(binderListener)
                 saveMethodSelection()
                 syncSwitches()
@@ -156,6 +157,67 @@ class MainActivity : AppCompatActivity() {
 
     private val binderListener = Shizuku.OnBinderReceivedListener {
         checkShizukuPermission()
+        // L'utente aveva acceso lo switch quando Shizuku non era ancora pronto: ora il binder è
+        // arrivato, quindi completiamo l'attivazione (richiesta permesso inclusa).
+        if (shizukuEnablePending) runOnUiThread { startShizukuEnable() }
+    }
+
+    /** True se l'utente ha acceso lo switch Shizuku ma il servizio non era ancora in esecuzione. */
+    private var shizukuEnablePending = false
+
+    private fun activateShizuku() {
+        shizukuEnablePending = false
+        shizukuTrickEnabled = true
+        oppoTrickEnabled = false
+        rootTrickEnabled = false
+        saveMethodSelection()
+        syncSwitches()
+        updateComponentStates()
+    }
+
+    /**
+     * Avvia l'attivazione del metodo Shizuku scegliendo in base allo stato reale del permesso.
+     * Ritorna true solo se Shizuku è stato attivato subito (permesso già concesso).
+     */
+    private fun startShizukuEnable(): Boolean {
+        when (ShizukuUtils.permissionState()) {
+            ShizukuUtils.PermissionState.GRANTED -> {
+                activateShizuku()
+                return true
+            }
+            ShizukuUtils.PermissionState.REQUESTABLE -> {
+                shizukuEnablePending = false
+                if (!ShizukuUtils.requestPermissionSafe(shizukuRequestCode)) {
+                    Toast.makeText(this, R.string.shizuku_not_available, Toast.LENGTH_SHORT).show()
+                }
+            }
+            ShizukuUtils.PermissionState.DENIED_PERMANENT -> {
+                shizukuEnablePending = false
+                showShizukuDeniedDialog()
+            }
+            ShizukuUtils.PermissionState.OUTDATED -> {
+                shizukuEnablePending = false
+                Toast.makeText(this, R.string.shizuku_outdated, Toast.LENGTH_LONG).show()
+            }
+            ShizukuUtils.PermissionState.UNAVAILABLE -> {
+                // Shizuku non è (ancora) attivo: ricordiamo la scelta e proseguiamo appena arriva il binder.
+                shizukuEnablePending = true
+                Toast.makeText(this, R.string.shizuku_waiting, Toast.LENGTH_LONG).show()
+            }
+        }
+        return false
+    }
+
+    /** Il permesso è stato negato "per sempre": il dialogo di sistema non comparirebbe più. */
+    private fun showShizukuDeniedDialog() {
+        val builder = MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.shizuku_denied_title)
+            .setMessage(R.string.shizuku_denied_message)
+            .setNegativeButton(android.R.string.cancel, null)
+        if (ShizukuUtils.findManagerPackage(this) != null) {
+            builder.setPositiveButton(R.string.shizuku_open_manager) { _, _ -> ShizukuUtils.openManager(this) }
+        }
+        builder.show()
     }
 
     private val binderDeadListener = Shizuku.OnBinderDeadListener {
@@ -257,6 +319,7 @@ class MainActivity : AppCompatActivity() {
                 oppoTrickEnabled = true
                 rootTrickEnabled = false
                 shizukuTrickEnabled = false
+                shizukuEnablePending = false
                 Shizuku.removeBinderReceivedListener(binderListener)
                 syncSwitches()
                 saveMethodSelection()
@@ -274,6 +337,7 @@ class MainActivity : AppCompatActivity() {
                     rootTrickEnabled = true
                     oppoTrickEnabled = false
                     shizukuTrickEnabled = false
+                    shizukuEnablePending = false
                     Shizuku.removeBinderReceivedListener(binderListener)
                     findViewById<TextView>(R.id.textViewError).text = ""
                     syncSwitches()
@@ -294,23 +358,8 @@ class MainActivity : AppCompatActivity() {
         switchShizuku.setOnCheckedChangeListener { view, isChecked ->
             if (isChecked) {
                 Shizuku.addBinderReceivedListenerSticky(binderListener)
-                if (ShizukuUtils.isShizukuAvailable()) {
-                    if (ShizukuUtils.hasShizukuPermission()) {
-                        shizukuTrickEnabled = true
-                        oppoTrickEnabled = false
-                        rootTrickEnabled = false
-                        saveMethodSelection()
-                        syncSwitches()
-                        updateComponentStates()
-                    } else {
-                        view.isChecked = false
-                        Shizuku.requestPermission(shizukuRequestCode)
-                    }
-                } else {
-                    view.isChecked = false
-                    Shizuku.removeBinderReceivedListener(binderListener)
-                    Toast.makeText(this, R.string.shizuku_not_available, Toast.LENGTH_SHORT).show()
-                }
+                // Lo switch resta spento finché il permesso non è realmente concesso.
+                if (!startShizukuEnable()) view.isChecked = false
             } else if (shizukuTrickEnabled) {
                 shizukuTrickEnabled = false
                 Shizuku.removeBinderReceivedListener(binderListener)

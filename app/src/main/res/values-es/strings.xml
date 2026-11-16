@@ -22,6 +22,11 @@
     <string name="none">Ninguno</string>
     <string name="device_not_rooted">No se puede activar, el dispositivo no es Root</string>
     <string name="shizuku_not_available">No se puede activar, Shizuku no se está ejecutando o no tiene permisos</string>
+    <string name="shizuku_denied_title">Permiso de Shizuku denegado</string>
+    <string name="shizuku_denied_message">Shizuku está bloqueando KingInstaller y ya no muestra la solicitud de permiso. Abre Shizuku, ve a las aplicaciones autorizadas y permite KingInstaller.</string>
+    <string name="shizuku_open_manager">Abrir Shizuku</string>
+    <string name="shizuku_outdated">La versión de Shizuku es demasiado antigua: actualiza Shizuku para usar este método</string>
+    <string name="shizuku_waiting">Shizuku aún no se está ejecutando. Inícialo y la solicitud de permiso aparecerá automáticamente</string>
     <string name="missing_google_package_installer">ADVERTENCIA: EN TU DISPOSITIVO NO ESTÁ INSTALADO EL INSTALADOR DE PAQUETES DE GOOGLE Y EL MÉTODO KINGINSTALLER NO FUNCIONARÁ</string>
     <string name="google_package_installer_is_installed">EL INSTALADOR DE PAQUETES DE GOOGLE ESTÁ EN USO EN TU DISPOSITIVO, POR LO QUE DEBERÍAS USAR EL MÉTODO SIN ROOT DE KINGINSTALLER</string>
     <string name="root_method_warning">¡ADVERTENCIA! Debes usar el método SIN Root porque tienes el instalador de Google. El método Root requiere pasos adicionales. Lee el README en GitHub. Si deseas probar el modo Root, vuelve a marcar esta casilla.</string>

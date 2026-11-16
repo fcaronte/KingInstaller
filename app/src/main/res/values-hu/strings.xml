@@ -23,6 +23,11 @@
     <string name="none">Nincs</string>
     <string name="device_not_rooted">Nem lehet engedélyezni, az eszköz nincs rootolva</string>
     <string name="shizuku_not_available">Nem lehet engedélyezni, a Shizuku nem fut vagy nem hagyta jóvá</string>
+    <string name="shizuku_denied_title">Shizuku engedély megtagadva</string>
+    <string name="shizuku_denied_message">A Shizuku blokkolja a KingInstaller alkalmazást, és már nem jeleníti meg az engedélykérést. Nyisd meg a Shizukut, lépj a jóváhagyott alkalmazásokhoz, és engedélyezd a KingInstaller alkalmazást.</string>
+    <string name="shizuku_open_manager">Shizuku megnyitása</string>
+    <string name="shizuku_outdated">A Shizuku verziója túl régi: frissítsd a Shizukut a módszer használatához</string>
+    <string name="shizuku_waiting">A Shizuku még nem fut. Indítsd el, és az engedélykérés automatikusan megjelenik</string>
     <string name="missing_google_package_installer">FIGYELMEZTETÉS, AZ ESZKÖZÖN NINCS TELEPÍTVE A GOOGLE CSOMAGTELEPÍTŐ, EZÉRT A KINGINSTALLER MÓDSZER NEM MŰKÖDHET</string>
     <string name="google_package_installer_is_installed">A GOOGLE CSOMAGTELEPÍTŐ HASZNÁLATBAN VAN AZ ESZKÖZÖN, EZÉRT ROOT NÉLKÜLI KINGINSTALLER MÓDSZERT KELL HASZNÁLNIA</string>
     <string name="root_method_warning">FIGYELMEZTETÉS! A root NÉLKÜLI módszert kell használnia, mert van Google Package Installer. A root módszerhez további lépésekre van szükség az egyéni alkalmazás működéséhez, további információkért olvassa el a README fájlt a GitHub oldalon. Ha ki szeretnéd próbálni a root módot, jelöld be újra ezt a jelölőnégyzetet.</string>

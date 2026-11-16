@@ -21,6 +21,11 @@
     <string name="none">None</string>
     <string name="device_not_rooted">Невозможно включить, устройство не рутировано</string>
     <string name="shizuku_not_available">Can\'t enable, Shizuku is not running or authorized</string>
+    <string name="shizuku_denied_title">Разрешение Shizuku отклонено</string>
+    <string name="shizuku_denied_message">Shizuku блокирует KingInstaller и больше не показывает запрос разрешения. Откройте Shizuku, перейдите в список авторизованных приложений и разрешите KingInstaller.</string>
+    <string name="shizuku_open_manager">Открыть Shizuku</string>
+    <string name="shizuku_outdated">Версия Shizuku слишком старая: обновите Shizuku, чтобы использовать этот метод</string>
+    <string name="shizuku_waiting">Shizuku ещё не запущен. Запустите его, и запрос разрешения появится автоматически</string>
     <string name="missing_google_package_installer">ВНИМАНИЕ! НА ВАШЕМ УСТРОЙСТВЕ НЕ УСТАНОВЛЕНА ПРОГРАММА УСТАНОВКИ ПАКЕТОВ GOOGLE, ПОЭТОМУ МЕТОД KINGINSTALLER НЕ РАБОТАЕТ</string>
     <string name="google_package_installer_is_installed">PROGRAMMA USTANOVKI PAKETOV GOOGLE ISPOL\'ZUYETSYA NA VASHEM USTROYSTVE, POETOMU VAM SLEDUYET ISPOL\'ZOVAT\' METOD USTANOVKI NE ROOT KING</string>
     <string name="root_method_warning">ПРЕДУПРЕЖДЕНИЕ! Вы должны использовать метод NON Root, потому что у вас есть установщик пакетов Google. Корневой метод требует другого шага, чтобы заставить пользовательское приложение работать, прочитайте README на странице GitHub, чтобы получить больше информации. Если вы хотите попробовать режим Root, снова установите этот флажок.</string>
