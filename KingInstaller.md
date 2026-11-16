@@ -117,4 +117,4 @@ Per fare in modo che le applicazioni di terze parti (es. **AABrowser**) vengano 
 - `MainActivity.kt`: Selezione metodo, `packageAddedReceiver` con verifica AA, policy versione Android, gestione estrazione/installazione split vs singolo APK e dialogo personalizzato di selezione split.
 - `AppManagerActivity.kt`: Verifica e reinstallazione di app singole e split (tramite compattazione `.apks`).
 - `UpdateChecker.kt`: Controllo aggiornamenti GitHub, download diretto APK e avvio installazione immediato.
-- `KingInstaller.md` & `CHANGELOG.md` & `CLAUDE.md`: Memoria di progetto, changelog e linee guida operative.
+- `KingInstaller.md` & `PROJECT_MEMORY.md` & `PROJECT_MEMORY_ARCHIVE.md` & `CLAUDE.md` & `AGENTS.md`: Specifiche tecniche, memoria/changelog recente, archivio storico e linee guida operative per agenti.
