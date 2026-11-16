@@ -20,7 +20,7 @@
     <string name="installation_method">Installation Method</string>
     <string name="none">None</string>
     <string name="device_not_rooted">Невозможно включить, устройство не рутировано</string>
-    <string name="shizuku_not_available">Can\'t enable, Shizuku is not running or authorized</string>
+    <string name="shizuku_not_available">Невозможно включить: Shizuku не запущен или не авторизован</string>
     <string name="shizuku_denied_title">Разрешение Shizuku отклонено</string>
     <string name="shizuku_denied_message">Shizuku блокирует KingInstaller и больше не показывает запрос разрешения. Откройте Shizuku, перейдите в список авторизованных приложений и разрешите KingInstaller.</string>
     <string name="shizuku_open_manager">Открыть Shizuku</string>
