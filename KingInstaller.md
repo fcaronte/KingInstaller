@@ -125,6 +125,7 @@ Per fare in modo che le applicazioni di terze parti (es. **AABrowser**) vengano 
 When tasked with creating release updates, strictly follow this format:
 
 - **Bi-lingual**: Provide notes in **Italian (🇮🇹)** first, followed by **English (🇬🇧)**.
+  - *Ambito*: vale per le note di rilascio. Le voci di `PROJECT_MEMORY.md` restano con **inglese prima, italiano dopo**: non riordinarle.
 - **Donation Section**: End EVERY release note in both languages with styled clickable Markdown links (do NOT output raw URLs in text):
 
 ````markdown
