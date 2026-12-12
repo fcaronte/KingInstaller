@@ -62,6 +62,7 @@ Regole obbligatorie per chi modifica la memoria:
 
 - Il **finto installer di King** (`.OppoTrick`, schema `package`) è visibile **solo** durante l'installazione in **modalità Oppo**.
 - Durante "Installa con King", l'alias `.ApkHandler` è **disabilitato**, così King non compare nel chooser dell'installer di sistema. Gestito da `updateComponentStates(installing)`.
+- L'installer va lanciato con `startActivity`, **mai** `startActivityForResult` insieme a `FLAG_ACTIVITY_NEW_TASK` (risultato "annullato" immediato → King ricompare nel chooser). Il timeout di sicurezza è di 60 s.
 - Aprendo un APK **dall'esterno** (file manager o "condividi") deve restare possibile **aprire con King** e caricare l'APK pronto: `.ApkHandler` è abilitato a riposo e riabilitato in `onResume`.
 
 ## Policy per versione Android

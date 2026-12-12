@@ -56,6 +56,10 @@ class MainActivity : AppCompatActivity() {
     private val processedPackages = mutableMapOf<String, Long>()
     private var compatibilityCheckGeneration = 0
 
+    // Rete di sicurezza che riabilita .ApkHandler se l'app non torna mai in primo piano.
+    private val componentHandler = Handler(Looper.getMainLooper())
+    private val restoreComponents = Runnable { updateComponentStates(installing = false) }
+
     private val packageAddedReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val action = intent.action
@@ -849,12 +853,11 @@ class MainActivity : AppCompatActivity() {
         tvError.text = ""
 
         // Disabilita .ApkHandler durante l'installazione per non comparire nel chooser.
-        // Timeout di sicurezza: se per qualunque motivo l'app non riceve onResume
-        // (crash, forza chiusura), il componente viene riabilitato automaticamente dopo 8 secondi
-        // invece di rimanere bloccato disabilitato per sempre.
-        Handler(Looper.getMainLooper()).postDelayed({
-            updateComponentStates(installing = false)
-        }, 8000L)
+        // Timeout di sicurezza: se l'app non riceve più onResume (es. l'utente va alla home),
+        // il componente viene comunque riabilitato. Deve essere lungo, altrimenti King ricompare
+        // mentre l'utente sta ancora scegliendo nel menù. Il timer precedente va annullato.
+        componentHandler.removeCallbacks(restoreComponents)
+        componentHandler.postDelayed(restoreComponents, 60_000L)
 
         if (PackageArchiveUtils.isSplitArchive(myFile)) {
             tvError.text = getString(R.string.extracting_archive)
@@ -914,7 +917,10 @@ class MainActivity : AppCompatActivity() {
 
             try {
                 val intent = InstallationUtils.createInstallIntent(this, myFile)
-                startActivityForResult(intent, 100)
+                // Niente startActivityForResult: con FLAG_ACTIVITY_NEW_TASK Android risponde subito
+                // "annullato", e .ApkHandler verrebbe riabilitato a menù ancora aperto.
+                // Il ripristino avviene in onResume.
+                startActivity(intent)
             } catch (e: Exception) {
                 findViewById<TextView>(R.id.textViewError).text = getString(R.string.error_occurred, e.toString())
                 updateComponentStates(installing = false)
@@ -1147,8 +1153,6 @@ class MainActivity : AppCompatActivity() {
         } else if (requestCode == 2) {
             Toast.makeText(this, R.string.permission_not_granted, Toast.LENGTH_SHORT).show()
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) requestPermissions()
-        } else if (requestCode == 100) {
-            updateComponentStates(installing = false)
         }
     }
 
