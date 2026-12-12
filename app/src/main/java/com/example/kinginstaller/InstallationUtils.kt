@@ -1,8 +1,10 @@
 package com.example.kinginstaller
 
 import android.annotation.SuppressLint
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -205,6 +207,21 @@ object InstallationUtils {
                 context.grantUriPermission(pkg, fileUri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
             } catch (_: Exception) {}
         }
+    }
+
+    /** Package installer di sistema capace di gestire [intent] (mai KingInstaller), o null. */
+    fun findSystemInstaller(context: Context, intent: Intent): ComponentName? {
+        val probe = Intent(intent).apply { component = null; setPackage(null) }
+        val candidates = context.packageManager.queryIntentActivities(probe, PackageManager.MATCH_DEFAULT_ONLY)
+            .mapNotNull { it.activityInfo }
+            .filter {
+                it.packageName != context.packageName &&
+                    it.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0
+            }
+        val best = candidates.firstOrNull { it.packageName == GOOGLE_INSTALLER_PKG }
+            ?: candidates.firstOrNull { it.packageName.contains("packageinstaller") }
+            ?: candidates.firstOrNull()
+        return best?.let { ComponentName(it.packageName, it.name) }
     }
 
     /**

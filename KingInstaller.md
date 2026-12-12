@@ -39,6 +39,7 @@ Per fare in modo che le applicazioni di terze parti (es. **AABrowser**) vengano 
 - Il **finto installer di King** (activity-alias `.OppoTrick`, schema `package`) deve essere **visibile solo** durante l'installazione in **modalità Oppo**. Fuori da quella modalità resta disabilitato.
 - Durante "Installa con King" l'alias `.ApkHandler` viene **disabilitato** così King non compare nel chooser dell'installer di sistema (evita tap per errore). Gestito da `updateComponentStates(installing)`.
 - L'installer va lanciato con `startActivity`, **mai** `startActivityForResult` insieme a `FLAG_ACTIVITY_NEW_TASK` (risultato "annullato" immediato → King ricompare nel chooser). Il timeout di sicurezza è di 60 s.
+- Se King viene comunque scelto nel chooser per un proprio APK, `forwardToSystemInstaller` rinvia l'intent al package installer di sistema. Va fatto in `onCreate` **prima** di `clearTempFiles`, e l'istanza di rinvio non deve pulire i file in `onDestroy`.
 - Aprendo un APK **dall'esterno** (file manager / "condividi con"), King **deve** restare tra le app con cui aprire, caricando l'APK pronto all'installazione: l'alias `.ApkHandler` è abilitato a riposo e riabilitato in `onResume`.
 
 ### 1.6. Policy per Versione Android

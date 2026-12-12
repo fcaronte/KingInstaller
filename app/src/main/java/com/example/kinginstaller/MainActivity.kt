@@ -56,6 +56,9 @@ class MainActivity : AppCompatActivity() {
     private val processedPackages = mutableMapOf<String, Long>()
     private var compatibilityCheckGeneration = 0
 
+    // True se questa istanza serve solo a rinviare l'APK al package installer e si chiude subito.
+    private var forwardedOnly = false
+
     // Rete di sicurezza che riabilita .ApkHandler se l'app non torna mai in primo piano.
     private val componentHandler = Handler(Looper.getMainLooper())
     private val restoreComponents = Runnable { updateComponentStates(installing = false) }
@@ -240,6 +243,13 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        // King scelto per sbaglio nel chooser: rinvia al package installer PRIMA di tutto il resto,
+        // perché clearTempFiles (qui e in onDestroy) cancellerebbe l'APK in installazione.
+        if (savedInstanceState == null && forwardToSystemInstaller(intent)) {
+            forwardedOnly = true
+            finish()
+            return
+        }
         setContentView(R.layout.activity_main)
 
         val version = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (e: Exception) { "" }
@@ -585,6 +595,7 @@ class MainActivity : AppCompatActivity() {
 
         if (action == Intent.ACTION_VIEW || action == Intent.ACTION_INSTALL_PACKAGE) {
             val data = intent.data ?: return
+            if (forwardToSystemInstaller(intent)) return
             // Se l'intent proviene da KingInstaller stesso (FileProvider interno o extra Play Store rimbalzato)
             // non dobbiamo processarlo come nuovo APK da copiare, altrimenti finiremmo per sovrascrivere
             // e troncare il file su se stesso con un errore di copia.
@@ -664,6 +675,29 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }.start()
+        }
+    }
+
+    /**
+     * Se l'intent è l'installazione di un NOSTRO APK tornata a King (scelto nel chooser tramite
+     * .ApkHandler), lo rigira al package installer di sistema, come se l'utente avesse scelto quello.
+     * Il componente esplicito esclude altri chooser e loop. .OppoTrick non viene toccato.
+     */
+    private fun forwardToSystemInstaller(intent: Intent): Boolean {
+        val isInstall = intent.action == Intent.ACTION_VIEW || intent.action == Intent.ACTION_INSTALL_PACKAGE
+        if (!isInstall || intent.data?.authority != "${packageName}.provider") return false
+        if (intent.component?.className != "$packageName.ApkHandler") return false
+        return try {
+            val installer = InstallationUtils.findSystemInstaller(this, intent) ?: return false
+            startActivity(Intent(intent).apply {
+                component = installer
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION
+            })
+            Log.d("MainActivity", "Intent interno rinviato al package installer: $installer")
+            true
+        } catch (e: Exception) {
+            Log.e("MainActivity", "Rinvio al package installer fallito", e)
+            false
         }
     }
 
@@ -1158,6 +1192,9 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
+        // L'istanza di solo rinvio non ha registrato nulla e non deve cancellare l'APK.
+        if (forwardedOnly) return
+        componentHandler.removeCallbacks(restoreComponents)
         unregisterReceiver(packageAddedReceiver)
         Shizuku.removeRequestPermissionResultListener(shizukuListener)
         Shizuku.removeBinderReceivedListener(binderListener)
