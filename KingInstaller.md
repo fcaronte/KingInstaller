@@ -110,7 +110,7 @@ Per fare in modo che le applicazioni di terze parti (es. **AABrowser**) vengano 
 ---
 
 ## 4. Modified / Maintained Files Checklist
-- `app/build.gradle`: Configurato con `applicationId "com.example.kinginstaller"` e la firma di debug predefinita, versione `v2.6` (versionCode 13).
+- `app/build.gradle`: Configurato con `applicationId "com.example.kinginstaller"` e la firma di debug predefinita, versione `v2.6.2` (versionCode 15).
 - `app/src/main/AndroidManifest.xml`: Configurazione `FileProvider`, filtri Intent `ACTION_VIEW` e `ACTION_SEND` (incluse estensioni `.xapk`, `.apks`, `.apkm`), alias `.ApkHandler` e `.OppoTrick`, query manifest estese per Shizuku/Shizuku Next.
 - `PackageArchiveUtils.kt`: Utility per l'analisi ed estrazione di archivi `.xapk`, `.apks`, `.apkm`, gestione OBB e classificazione `SplitType`.
 - `InstallationUtils.kt`: Copia file con supporto estensioni split, pulizia cartelle temporanee, installazione `PackageInstaller.Session` con `PendingIntent.getActivity` per il metodo Classico (fix BAL Android 13+).

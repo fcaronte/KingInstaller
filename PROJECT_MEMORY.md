@@ -1,5 +1,23 @@
 # Project Memory
 
+## v2.6.2
+
+### 🇺🇸 English
+
+**Fixes & Improvements**
+- **KingInstaller no longer shows up in the chooser while installing** — the install intent was launched with `startActivityForResult` plus `FLAG_ACTIVITY_NEW_TASK`, which returned "cancelled" at once and re-enabled `.ApkHandler`. The safety timeout is now 60 seconds.
+- **Safety net if it gets picked anyway** — KingInstaller forwards the APK to the system package installer, before `clearTempFiles` can delete it.
+- **Robust Shizuku permission request** — explicit states with guided messages (not running, outdated, permanently denied).
+- Russian translation of the "Shizuku not available" message.
+
+### 🇮🇹 Italiano
+
+**Correzioni e miglioramenti**
+- **KingInstaller non compare più nel menù di scelta durante l'installazione** — l'intent veniva lanciato con `startActivityForResult` insieme a `FLAG_ACTIVITY_NEW_TASK`, che restituiva subito "annullato" e riabilitava `.ApkHandler`. Il timeout di sicurezza è ora di 60 secondi.
+- **Rete di sicurezza se viene scelto comunque** — KingInstaller rinvia l'APK al package installer di sistema, prima che `clearTempFiles` possa cancellarlo.
+- **Richiesta permesso Shizuku robusta** — stati espliciti con messaggi guidati (non avviato, obsoleto, negato per sempre).
+- Traduzione in russo del messaggio "Shizuku non disponibile".
+
 ## v2.6.1
 
 ### 🇺🇸 English

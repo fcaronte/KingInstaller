@@ -1,6 +1,6 @@
 ---
 
-[🇺🇸 English](https://www.google.com/search?q=%23-english) | [🇮🇹 Italiano](https://www.google.com/search?q=%23-italiano)
+[🇺🇸 English](#kinginstaller-english) | [🇮🇹 Italiano](#kinginstaller-italiano)
 
 ---
 
@@ -16,8 +16,10 @@ KingInstaller is a utility designed to install APK files in a way that tricks th
 
 ---
 
-## ✨ Features & Recent Updates (v2.6)
+## ✨ Features & Recent Updates (v2.6.2)
 
+* **No More Picking KingInstaller By Mistake:** While installing, KingInstaller hides itself from the "open with" chooser; if it gets picked anyway, the APK is handed to the system package installer.
+* **Clearer Shizuku Permission Handling:** Guided messages when Shizuku is not running, outdated, or the permission was denied.
 * **Split APKs Support (.xapk, .apks, .apkm):** Native support for extracting, selecting, and installing multi-part APK bundles and OBB expansion files. *Note: this is a convenience installer — split apps **cannot** be made visible in Android Auto, because a multi-APK bundle can't obtain the Play Store "Requested by" install source.*
 * **Smart Split Selection:** Automatically pre-selects device-compatible CPU architectures (ABIs), display densities (including all DPI resources like `mdpi`), and system language (`it`, `en`), deselecting unnecessary languages. Includes a one-tap "Select All / Deselect All" toggle.
 * **Hybrid Installation Architecture:** Combines direct intents, Shizuku remote `UserService` (supporting **Shizuku-Next**, **Standard Shizuku**, **ShizukuPlus**, and **Plus Drop-In**), and Root execution.
@@ -101,8 +103,10 @@ KingInstaller è un'utilità progettata per installare file APK ingannando il si
 
 ---
 
-## ✨ Funzionalità e Ulteriori Aggiornamenti (v2.6)
+## ✨ Funzionalità e Ultimi Aggiornamenti (v2.6.2)
 
+* **Basta scegliere KingInstaller per sbaglio:** durante l'installazione KingInstaller si nasconde dal menù di scelta; se viene scelto comunque, l'APK passa al package installer di sistema.
+* **Permesso Shizuku più chiaro:** messaggi guidati se Shizuku non è avviato, è obsoleto o il permesso è stato negato.
 * **Supporto File Split APK (.xapk, .apks, .apkm):** Supporto nativo per estrarre, selezionare e installare pacchetti multi-parte e file di espansione OBB. *Nota: è un installer di comodità — le app split **non** possono essere rese visibili in Android Auto, perché un bundle multi-APK non può ottenere l'origine d'installazione "Requested by" del Play Store.*
 * **Selezione Intelligente degli Split:** Pre-seleziona automaticamente l'architettura CPU compatibile (`ABI`), la densità dello schermo (`DENSITY`, inclusi gli split DPI come `mdpi`) e la lingua di sistema (`it`, `en`), deselezionando le lingue inutili. Include un pulsante "Seleziona tutto / Deseleziona tutto".
 * **Architettura di Installazione Ibrida:** Combina intent diretti, `UserService` remoto di Shizuku (con supporto a **Shizuku-Next**, **Shizuku Standard**, **ShizukuPlus** e **Plus Drop-In**) ed esecuzione tramite Root.
@@ -133,7 +137,7 @@ Per ottenere i risultati migliori su diversi dispositivi e versioni Android, seg
 * **Shizuku consigliato:** Usa **[Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next)** di [rushiranpise](https://github.com/rushiranpise). Questo fork rende la vita più facile perché supporta **l'avvio automatico anche senza Wi‑Fi**.
 * **Come usarlo:** Avvia **Shizuku-Next** (oppure un'altra implementazione compatibile come Standard, ShizukuPlus o Plus Drop-In), attiva l'interruttore **Shizuku** in KingInstaller e riprova.
 * **Dove Shizuku funziona:** Su Pixel (anche Android 17), Honor, Realme, RedMagic, Xiaomi / POCO / Redmi (MIUI/HyperOS) e molti altri dispositivi.
-* **Xiaomi / POCO / Redmi (MIUI/HyperOS):** Confermato e funzionante (es. POCO F6 con Android 16)! Per far funzionare Shizuku su dispositivi Xiaomi/MIUI/HyperOS **è NESSESSARIO abilitare queste due opzioni nelle Opzioni Sviluppatore**:
+* **Xiaomi / POCO / Redmi (MIUI/HyperOS):** Confermato e funzionante (es. POCO F6 con Android 16)! Per far funzionare Shizuku su dispositivi Xiaomi/MIUI/HyperOS **è NECESSARIO abilitare queste due opzioni nelle Opzioni Sviluppatore**:
   1. **Installa tramite USB**
   2. **Debug USB (Impostazioni di sicurezza)**
   *(Come suggerito anche dall'app Shizuku stessa).*
