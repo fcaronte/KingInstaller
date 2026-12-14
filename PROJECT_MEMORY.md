@@ -1,18 +1,20 @@
 # Project Memory
 
-## v2.6.3 (non ancora rilasciata)
+## v2.6.3
 
 ### 🇺🇸 English
 
 **Fixes & Improvements**
 - **Other apps can always open KingInstaller** (e.g. Morphe no longer fails with "Unable to find explicit activity class"): the system installer is now launched directly, so `.ApkHandler` is only disabled in Oppo mode or when no system installer is found.
 - **In-app update starts the installation right away**: after the download the system package installer opens directly.
+- **Non-debuggable release APK**: the published APK is now the `release` build (R8), signed with the same key.
 
 ### 🇮🇹 Italiano
 
 **Correzioni e miglioramenti**
 - **Le altre app riescono sempre ad aprire KingInstaller** (es. Morphe non dà più "Unable to find explicit activity class"): l'installer di sistema è ora chiamato direttamente, quindi `.ApkHandler` viene disabilitato solo in modalità Oppo o se non si trova un installer di sistema.
 - **L'aggiornamento in-app parte subito**: finito il download si apre direttamente l'installer di sistema.
+- **APK di rilascio non debuggable**: l'APK pubblicato è ora la build `release` (R8), firmata con la stessa chiave.
 
 ## v2.6.2
 

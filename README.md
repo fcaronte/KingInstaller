@@ -16,9 +16,9 @@ KingInstaller is a utility designed to install APK files in a way that tricks th
 
 ---
 
-## ✨ Features & Recent Updates (v2.6.2)
+## ✨ Features & Recent Updates (v2.6.3)
 
-* **No More Picking KingInstaller By Mistake:** While installing, KingInstaller hides itself from the "open with" chooser; if it gets picked anyway, the APK is handed to the system package installer.
+* **No More Picking KingInstaller By Mistake:** KingInstaller opens the system package installer directly, so no chooser gets in the way (Oppo mode excepted), and other apps such as Morphe can always hand APKs to it.
 * **Clearer Shizuku Permission Handling:** Guided messages when Shizuku is not running, outdated, or the permission was denied.
 * **Split APKs Support (.xapk, .apks, .apkm):** Native support for extracting, selecting, and installing multi-part APK bundles and OBB expansion files. *Note: this is a convenience installer — split apps **cannot** be made visible in Android Auto, because a multi-APK bundle can't obtain the Play Store "Requested by" install source.*
 * **Smart Split Selection:** Automatically pre-selects device-compatible CPU architectures (ABIs), display densities (including all DPI resources like `mdpi`), and system language (`it`, `en`), deselecting unnecessary languages. Includes a one-tap "Select All / Deselect All" toggle.
@@ -103,9 +103,9 @@ KingInstaller è un'utilità progettata per installare file APK ingannando il si
 
 ---
 
-## ✨ Funzionalità e Ultimi Aggiornamenti (v2.6.2)
+## ✨ Funzionalità e Ultimi Aggiornamenti (v2.6.3)
 
-* **Basta scegliere KingInstaller per sbaglio:** durante l'installazione KingInstaller si nasconde dal menù di scelta; se viene scelto comunque, l'APK passa al package installer di sistema.
+* **Basta scegliere KingInstaller per sbaglio:** KingInstaller apre direttamente l'installer di sistema, senza menù di scelta di mezzo (salvo in modalità Oppo), e le altre app, come Morphe, possono sempre passargli gli APK.
 * **Permesso Shizuku più chiaro:** messaggi guidati se Shizuku non è avviato, è obsoleto o il permesso è stato negato.
 * **Supporto File Split APK (.xapk, .apks, .apkm):** Supporto nativo per estrarre, selezionare e installare pacchetti multi-parte e file di espansione OBB. *Nota: è un installer di comodità — le app split **non** possono essere rese visibili in Android Auto, perché un bundle multi-APK non può ottenere l'origine d'installazione "Requested by" del Play Store.*
 * **Selezione Intelligente degli Split:** Pre-seleziona automaticamente l'architettura CPU compatibile (`ABI`), la densità dello schermo (`DENSITY`, inclusi gli split DPI come `mdpi`) e la lingua di sistema (`it`, `en`), deselezionando le lingue inutili. Include un pulsante "Seleziona tutto / Deseleziona tutto".

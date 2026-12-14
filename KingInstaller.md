@@ -6,7 +6,7 @@
 - **Project Name**: KingInstaller
 - **Repository**: `fcaronte/KingInstaller`
 - **Package Name (STRICT)**: `com.example.kinginstaller`
-  > **Nota Importante**: Il package name legacy `com.example.kinginstaller` e la firma di debug originale devono essere rigorosamente mantenuti e NON modificati per preservare la compatibilità di aggiornamento ed evitare discrepanze nelle firme.
+  > **Nota Importante**: Il package name legacy `com.example.kinginstaller` e la firma originale (`app/keysing.jks`, ereditata dal progetto di partenza) devono essere rigorosamente mantenuti e NON modificati per preservare la compatibilità di aggiornamento ed evitare discrepanze nelle firme.
 - **Primary Tech Stack**: Kotlin, Android SDK, Coroutines, Shizuku / Shizuku Next IPC, Root Execution.
 
 ---
@@ -75,7 +75,7 @@ Per fare in modo che le applicazioni di terze parti (es. **AABrowser**) vengano 
 ---
 
 ## 2. Current Status & Milestone
-- **Versione Attuale**: v2.6 (versionCode 13)
+- **Versione Attuale**: v2.6.3 (versionCode 16)
 - **Funzionalità Implementate**:
   - Architettura di installazione ibrida (Classico / Shizuku / Root).
   - Integrazione Shizuku / Shizuku Next / ShizukuPlus / Shizuku Next v14.0.33-next via Binder IPC e query manifest estese (`moe.shizuku.manager`, `rikka.shizuku`, `moe.shizuku.manager.dev`, `moe.shizuku.privileged.api`).
@@ -110,7 +110,7 @@ Per fare in modo che le applicazioni di terze parti (es. **AABrowser**) vengano 
 ---
 
 ## 4. Modified / Maintained Files Checklist
-- `app/build.gradle`: Configurato con `applicationId "com.example.kinginstaller"` e la firma di debug predefinita, versione `v2.6.2` (versionCode 15).
+- `app/build.gradle`: Configurato con `applicationId "com.example.kinginstaller"` e la firma originale (`keysing.jks`) per `debug` e `release`, versione `v2.6.3` (versionCode 16).
 - `app/src/main/AndroidManifest.xml`: Configurazione `FileProvider`, filtri Intent `ACTION_VIEW` e `ACTION_SEND` (incluse estensioni `.xapk`, `.apks`, `.apkm`), alias `.ApkHandler` e `.OppoTrick`, query manifest estese per Shizuku/Shizuku Next.
 - `PackageArchiveUtils.kt`: Utility per l'analisi ed estrazione di archivi `.xapk`, `.apks`, `.apkm`, gestione OBB e classificazione `SplitType`.
 - `InstallationUtils.kt`: Copia file con supporto estensioni split, pulizia cartelle temporanee, installazione `PackageInstaller.Session` con `PendingIntent.getActivity` per il metodo Classico (fix BAL Android 13+).
@@ -123,6 +123,10 @@ Per fare in modo che le applicazioni di terze parti (es. **AABrowser**) vengano 
 - `KingInstaller.md` & `PROJECT_MEMORY.md` & `PROJECT_MEMORY_ARCHIVE.md` & `CLAUDE.md` & `AGENTS.md`: Specifiche tecniche, memoria/changelog recente, archivio storico e linee guida operative per agenti.
 
 ## 5. Release Changelog Generation Standard
+
+**APK da pubblicare**: sempre la build `release` (non debuggable, ridotta con R8), mai quella `debug`:
+`./gradlew :app:assembleRelease --offline` → `app/build/outputs/apk/release/KingInstaller-v<versione>.apk`.
+La firma è la stessa della debug, quindi si installa come aggiornamento sopra le versioni precedenti.
 
 When tasked with creating release updates, strictly follow this format:
 
