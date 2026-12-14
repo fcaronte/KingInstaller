@@ -1,5 +1,6 @@
 package com.example.kinginstaller
 
+import android.content.ComponentName
 import android.os.Build
 import android.util.Log
 import java.io.*
@@ -129,11 +130,14 @@ object RootUtils {
      */
     fun launchInstallerAsShell(
         uriString: String,
+        installer: ComponentName?,
         onLaunched: ((ok: Boolean, detail: String) -> Unit)? = null
     ) {
         thread {
             val vending = InstallationUtils.VENDING_PKG
-            val am = "am start" +
+            // Con l'installer esplicito (-n) non compare nessun menù di scelta.
+            val target = installer?.let { " -n ${it.flattenToString()}" }.orEmpty()
+            val am = "am start" + target +
                     " -a android.intent.action.INSTALL_PACKAGE" +
                     " -d $uriString" +
                     " -t application/vnd.android.package-archive" +

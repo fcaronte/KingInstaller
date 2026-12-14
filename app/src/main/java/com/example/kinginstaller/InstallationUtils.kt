@@ -224,6 +224,16 @@ object InstallationUtils {
         return best?.let { ComponentName(it.packageName, it.name) }
     }
 
+    /** Intent d'installazione fittizio, usato solo per cercare l'installer di sistema. */
+    fun installerProbe(context: Context): Intent =
+        Intent(Intent.ACTION_INSTALL_PACKAGE).setDataAndType(
+            getApkContentUri(context, File(context.filesDir, "apk/probe.apk")),
+            "application/vnd.android.package-archive"
+        )
+
+    fun hasSystemInstaller(context: Context): Boolean =
+        findSystemInstaller(context, installerProbe(context)) != null
+
     /**
      * Riepilogo leggibile dei campi di origine installazione, per diagnostica.
      * Utile su Xiaomi/One UI per capire perché un'app non risulta compatibile con AA

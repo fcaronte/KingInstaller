@@ -203,6 +203,9 @@ object ShizukuUtils {
                     putExtra("android.content.pm.extra.INSTALL_REASON", 1)
                 }
 
+                // Installer di sistema esplicito, così non compare nessun menù di scelta.
+                installIntent.component = InstallationUtils.findSystemInstaller(context, installIntent)
+
                 InstallationState.isFocusLost = false
 
                 // 2. Tenta prima il metodo diretto via Binder Shizuku (istantaneo, zero lag, nativo Pixel)
@@ -214,7 +217,8 @@ object ShizukuUtils {
                     val warm = cachedService
                     if (warm?.asBinder()?.pingBinder() == true) {
                         try {
-                            val am = "am start" +
+                            val target = installIntent.component?.let { " -n ${it.flattenToString()}" }.orEmpty()
+                            val am = "am start" + target +
                                     " -a android.intent.action.INSTALL_PACKAGE" +
                                     " --grant-read-uri-permission" +
                                     " -d $fileUri" +

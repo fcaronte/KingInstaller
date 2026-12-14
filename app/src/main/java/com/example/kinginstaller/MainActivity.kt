@@ -709,7 +709,12 @@ class MainActivity : AppCompatActivity() {
         val apkHandler = ComponentName(packageName, "$packageName.ApkHandler")
         val oppoTrickFlagged = ComponentName(packageName, "$packageName.OppoTrick")
         try {
-            val apkState = if (installing) PackageManager.COMPONENT_ENABLED_STATE_DISABLED else PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+            // .ApkHandler va nascosto solo se si aprirà un menù di scelta: modalità Oppo, oppure
+            // nessun installer di sistema individuato. Altrimenti l'installer è chiamato
+            // direttamente e le app esterne (es. Morphe) devono poter continuare ad aprire King.
+            val hideHandler = installing &&
+                (oppoTrickEnabled || !InstallationUtils.hasSystemInstaller(applicationContext))
+            val apkState = if (hideHandler) PackageManager.COMPONENT_ENABLED_STATE_DISABLED else PackageManager.COMPONENT_ENABLED_STATE_ENABLED
             val oppoState = if (installing && oppoTrickEnabled) PackageManager.COMPONENT_ENABLED_STATE_ENABLED 
                             else PackageManager.COMPONENT_ENABLED_STATE_DISABLED
             
@@ -886,7 +891,7 @@ class MainActivity : AppCompatActivity() {
         val tvError = findViewById<TextView>(R.id.textViewError)
         tvError.text = ""
 
-        // Disabilita .ApkHandler durante l'installazione per non comparire nel chooser.
+        // Se .ApkHandler è stato disabilitato (vedi updateComponentStates), va riabilitato.
         // Timeout di sicurezza: se l'app non riceve più onResume (es. l'utente va alla home),
         // il componente viene comunque riabilitato. Deve essere lungo, altrimenti King ricompare
         // mentre l'utente sta ancora scegliendo nel menù. Il timer precedente va annullato.
@@ -951,6 +956,10 @@ class MainActivity : AppCompatActivity() {
 
             try {
                 val intent = InstallationUtils.createInstallIntent(this, myFile)
+                // Installer di sistema esplicito = nessun menù di scelta. In modalità Oppo il menù serve.
+                if (!oppoTrickEnabled) {
+                    intent.component = InstallationUtils.findSystemInstaller(this, intent)
+                }
                 // Niente startActivityForResult: con FLAG_ACTIVITY_NEW_TASK Android risponde subito
                 // "annullato", e .ApkHandler verrebbe riabilitato a menù ancora aperto.
                 // Il ripristino avviene in onResume.
@@ -1151,7 +1160,8 @@ class MainActivity : AppCompatActivity() {
         tv.setTextColor(Color.parseColor("#FFA000"))
         tv.text = getString(R.string.installing_root)
 
-        RootUtils.launchInstallerAsShell(uri.toString()) { ok, detail ->
+        val installer = InstallationUtils.findSystemInstaller(this, InstallationUtils.installerProbe(this))
+        RootUtils.launchInstallerAsShell(uri.toString(), installer) { ok, detail ->
             if (!ok) Log.w("KingInstaller", "launchInstallerAsShell fallito: $detail")
             runOnUiThread {
                 if (!ok) {

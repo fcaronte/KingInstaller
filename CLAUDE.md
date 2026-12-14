@@ -17,7 +17,7 @@
 
 ## Invarianti UI installer (NON regredire)
 - Il **finto installer di King** (`.OppoTrick`, schema `package`) è visibile **solo** durante l'installazione in **modalità Oppo**.
-- Durante "Installa con King", l'alias `.ApkHandler` è **disabilitato** (King non deve comparire nel chooser dell'installer di sistema). Gestito da `updateComponentStates(installing)`.
+- Durante l'installazione King chiama direttamente l'installer di sistema (intent con componente esplicito), quindi non compare nessun menù e `.ApkHandler` **resta abilitato** per le app esterne (es. Morphe). L'alias viene **disabilitato** solo se un menù può aprirsi: modalità Oppo o nessun installer di sistema individuato. Gestito da `updateComponentStates(installing)`.
 - Aprendo un APK **dall'esterno** (file manager / "condividi"), deve restare possibile **aprire con King** e caricare l'APK pronto: `.ApkHandler` abilitato a riposo e riabilitato in `onResume`.
 
 ## Policy per versione Android
