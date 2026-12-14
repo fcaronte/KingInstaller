@@ -86,6 +86,22 @@ object UpdateChecker {
             .show()
     }
 
+    /**
+     * Avvia subito l'aggiornamento con l'installer di sistema, qualunque metodo sia scelto in King.
+     * Se manca il permesso "installa app sconosciute" lo chiede l'installer stesso. L'APK resta
+     * comunque selezionato in King: se l'utente annulla, può ripremere "Installa".
+     */
+    private fun launchSystemInstaller(activity: Activity, apkFile: File) {
+        try {
+            val intent = InstallationUtils.createInstallIntent(activity, apkFile)
+            intent.component = InstallationUtils.findSystemInstaller(activity, intent)
+            activity.startActivity(intent)
+        } catch (e: Exception) {
+            Log.e("UpdateChecker", "Avvio dell'installer di sistema fallito", e)
+            Toast.makeText(activity, activity.getString(R.string.error_occurred, e.message ?: e.toString()), Toast.LENGTH_LONG).show()
+        }
+    }
+
     private fun downloadAndInstallUpdate(activity: Activity, urlString: String) {
         Toast.makeText(activity, R.string.downloading_update, Toast.LENGTH_SHORT).show()
         thread {
@@ -109,6 +125,7 @@ object UpdateChecker {
                         addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                     }
                     activity.startActivity(intent)
+                    launchSystemInstaller(activity, updateFile)
                 }
             } catch (e: Exception) {
                 Log.e("UpdateChecker", "Failed to download update", e)

@@ -88,7 +88,7 @@ Per fare in modo che le applicazioni di terze parti (es. **AABrowser**) vengano 
     - **Dialogo di selezione interattivo con SplitType**: classificazione automatica e pre-selezione basata sull'architettura CPU del dispositivo (`ABI_COMPATIBLE`), sulla densità dello schermo (`DENSITY_COMPATIBLE`, inclusi tutti gli split DPI come `mdpi`), e sulla lingua di sistema (`LANG_COMPATIBLE` per la lingua corrente e inglese).
     - Pulsante `"Seleziona tutto"` / `"Deseleziona tutto"` all'interno di un layout dedicato (`dialog_split_selection.xml`) per prevenire problemi di spazio o wrapping in tutte le 11 lingue.
   - **Reinstallazione app split da lista app (`AppManagerActivity`)**: estrazione automatica di base + split installati, compattazione in archivio `.apks` e passaggio al motore KingInstaller.
-  - **Download e installazione aggiornamenti in-app (`UpdateChecker`)**: download diretto dell'APK di aggiornamento da GitHub e avvio istantaneo dell'installazione al termine.
+  - **Download e installazione aggiornamenti in-app (`UpdateChecker`)**: download diretto dell'APK di aggiornamento da GitHub e, al termine, avvio immediato dell'installer di sistema (componente esplicito), indipendentemente dal metodo scelto in King. L'APK resta anche selezionato in King, così dopo un annullamento si può ripremere "Installa".
   - **Pulizia permessi Android 13+**: rimozione del prompt obsoleto `MANAGE_EXTERNAL_STORAGE` all'avvio (gestione tramite URI `content://` e file picker di sistema).
   - **Fix BAL (Background Activity Launch) su Android 13+**: utilizzo di `PendingIntent.getActivity` verso `MainActivity` per le sessioni split, consentendo l'apertura garantita del package installer su Android 13, 14, 15 e 17.
 
