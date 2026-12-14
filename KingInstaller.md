@@ -130,6 +130,9 @@ La firma è la stessa della debug, quindi si installa come aggiornamento sopra l
 
 When tasked with creating release updates, strictly follow this format:
 
+- **Link di download in testa**: la prima riga delle note è il link diretto all'APK della release (tag senza `v`, es. `2.6.3`):
+  `📥 **[Scarica l'APK / Download APK (vX.Y.Z)](https://github.com/fcaronte/KingInstaller/releases/download/X.Y.Z/KingInstaller-vX.Y.Z.apk)**`
+- **Stile**: subito dopo, `## 🇮🇹 Italiano` e `## 🇬🇧 English` con punti elenco brevi (**titolo in grassetto:** spiegazione per l'utente); in fondo la sezione donazioni. Il tutto in un unico blocco Markdown pronto da incollare.
 - **Bi-lingual**: Provide notes in **Italian (🇮🇹)** first, followed by **English (🇬🇧)**.
   - *Ambito*: vale per le note di rilascio. Le voci di `PROJECT_MEMORY.md` restano con **inglese prima, italiano dopo**: non riordinarle.
 - **Donation Section**: End EVERY release note in both languages with styled clickable Markdown links (do NOT output raw URLs in text):
