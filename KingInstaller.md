@@ -132,6 +132,7 @@ When tasked with creating release updates, strictly follow this format:
 
 - **Link di download in testa**: la prima riga delle note è il link diretto all'APK della release (tag senza `v`, es. `2.6.3`):
   `📥 **[Scarica l'APK / Download APK (vX.Y.Z)](https://github.com/fcaronte/KingInstaller/releases/download/X.Y.Z/KingInstaller-vX.Y.Z.apk)**`
+- **Link alle FAQ** (dalla prossima release): subito sotto il link di download, `❓ **[Domande frequenti / FAQ](https://github.com/fcaronte/KingInstaller/blob/master/FAQ.md)**`. `FAQ.md` deve essere già su GitHub (`master`) prima di pubblicare la release.
 - **Stile**: subito dopo, `## 🇮🇹 Italiano` e `## 🇬🇧 English` con punti elenco brevi (**titolo in grassetto:** spiegazione per l'utente); in fondo la sezione donazioni. Il tutto in un unico blocco Markdown pronto da incollare.
 - **Bi-lingual**: Provide notes in **Italian (🇮🇹)** first, followed by **English (🇬🇧)**.
   - *Ambito*: vale per le note di rilascio. Le voci di `PROJECT_MEMORY.md` restano con **inglese prima, italiano dopo**: non riordinarle.
@@ -145,3 +146,26 @@ Se ti piace usare l'applicazione e desideri supportare lo sviluppo, puoi farlo t
 - **[Dona tramite PayPal](https://www.paypal.com/paypalme/FCaronte/4)**
 - **[Offrimi un Caffè (Buy Me a Coffee)](http://buymeacoffee.com/fcaronte)**
 ````
+
+## 6. README, FAQ e procedura di rilascio
+
+### 6.1 Stile di `README.md` (stesso di CarWeb, fissato il 25/12/2026)
+- Un solo file, **inglese prima, italiano dopo**, separati da `---`. Ogni lingua ha l'ancora esplicita (`<a id="kinginstaller-english"></a>`, `<a id="kinginstaller-italiano"></a>`) e, sotto il titolo, il link all'altra («🇮🇹 Vai alla versione italiana» / «🇬🇧 Go to the English version»).
+- Titolo `# KingInstaller: ...`, poi la riga in grassetto con **download dell'ultima release** (`releases/latest`) e **FAQ** (`FAQ.md`, in italiano `FAQ.md#domande-frequenti`), poi le sezioni `##` nell'ordine: Panoramica, Funzioni principali, Compatibilità e flusso consigliato (Passo 1/2/3 come `###`), Regole e consigli per Android Auto, Supporta il progetto, Crediti, Licenza.
+- Le funzioni sono punti `*` con il **titolo in grassetto e i due punti**, seguito dalla spiegazione; le novità recenti si segnano con «(novità della X.Y.Z)» / «(new in X.Y.Z)» invece di un titolo con la versione. A ogni release si aggiornano queste etichette.
+- Niente dati personali, niente token. Le due lingue devono dire le stesse cose.
+
+### 6.2 `FAQ.md`
+- Radice del repo, stesso schema di `CarWeb/FAQ.md`: titolo `# KingInstaller: FAQ / Domande frequenti`, link all'italiano, `## Frequently asked questions` (domande in grassetto, risposta sotto), `---`, `## Domande frequenti`. Inglese e italiano con le stesse domande, nello stesso ordine.
+- Una risposta nuova che si ripete (segnalazioni degli utenti) si aggiunge lì, non al README. Le risposte devono poggiare su fatti già nel progetto (§1, §2): non inventare comportamenti non provati.
+
+### 6.3 Come si pubblica una release (stessa via di CarWeb; solo con il via esplicito dell'utente)
+Senza `gh`: bastano `git` e Python. Il ramo è `master`, i remoti `gitea` (sempre) e `github` (solo con il via).
+1. **Versione**: `app/build.gradle` (`versionCode` +1, `versionName` nuovo); aggiornare le etichette «novità della…» del README e le versioni citate in questo file (§2, §4).
+2. **Memoria**: nuova voce in testa a `PROJECT_MEMORY.md` (inglese poi italiano, come le altre; limite 100.000 caratteri, vedi `AGENTS.md`).
+3. **Note di GitHub**: formato di §5 (download, FAQ, italiano, inglese, donazioni), in un file fuori dal repo se serve, pronto da incollare.
+4. **Controlli**: `./gradlew :app:compileDebugKotlin --offline` e `./gradlew :app:assembleRelease --offline`; l'APK è `app/build/outputs/apk/release/KingInstaller-v<versione>.apk`, **firmato con la chiave del progetto** (`signing.properties`, mai stampato né versionato); controllare con `apksigner verify --print-certs`. L'aggiornamento in-app (`UpdateChecker`) legge `releases/latest`, prende `tag_name` (senza `v`) e il primo asset che finisce in `.apk`: **il tag deve essere il numero di versione, l'asset uno solo**.
+5. **Commit e push**: `git push gitea master`; poi, solo con il via, `git push github master` (mai forzato).
+6. **Pubblicazione** (API di GitHub, credenziale da `git credential fill` con `protocol=https`, `host=github.com`; mai stampare né salvare il token): leggere `GET /repos/fcaronte/KingInstaller/releases/latest` per copiare il nome (`KingInstaller-v<versione>`, cambia il numero), `POST /releases` come **bozza**, `POST` dell'APK all'`upload_url` (`?name=KingInstaller-v<versione>.apk`, `application/vnd.android.package-archive`), controllo di dimensione e stato, `PATCH` con `draft:false` e `make_latest:"true"`.
+7. **Verifica finale**: scaricare dall'indirizzo pubblico e confrontare dimensione e SHA-256 con il file locale; comunicare il link all'utente.
+Una release è visibile a tutti e il tag non si cambia: nel dubbio fermarsi prima del passo 6.

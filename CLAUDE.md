@@ -26,3 +26,8 @@
 
 ## Fix Xiaomi / MIUI / HyperOS (riassunto)
 MIUI ignora gli extra dell'intent, quindi la correzione dell'installer avviene **dopo** l'installazione con comando privilegiato (`set-installer` via Shizuku `UserService` o Root), lanciato **reattivamente** dal polling di `packageAddedReceiver` solo se l'app non è già `isAACompatible`. Dettagli in `KingInstaller.md` §1.4.
+
+## README, FAQ e rilascio
+- `README.md` e `FAQ.md`: stile di CarWeb (inglese poi italiano, ancore `kinginstaller-english` / `kinginstaller-italiano`). Una domanda che si ripete va nella `FAQ.md`, nelle due lingue. Regole in `KingInstaller.md` §6.1–6.2.
+- Note di rilascio: formato in `KingInstaller.md` §5; procedura di pubblicazione in §6.3. **GitHub solo con il via esplicito dell'utente**; push automatico solo su `gitea` (ramo `master`).
+

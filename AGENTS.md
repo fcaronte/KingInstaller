@@ -10,6 +10,8 @@ Le specifiche tecniche complete stanno in **`KingInstaller.md`**. Qui ci sono so
 | `KingInstaller.md` | Specifiche tecniche, architettura, fix e ragionamenti | Quando cambi comportamento, architettura o aggiungi un fix |
 | `PROJECT_MEMORY.md` | Memoria di progetto recente (versioni e cambiamenti) | A ogni release o fix rilevante |
 | `PROJECT_MEMORY_ARCHIVE.md` | Storico delle versioni più vecchie | Solo quando `PROJECT_MEMORY.md` supera il limite |
+| `README.md` | Pagina pubblica (inglese poi italiano) | A ogni release e quando cambia una funzione |
+| `FAQ.md` | Domande frequenti (inglese poi italiano) | Quando una domanda degli utenti si ripete |
 | `CLAUDE.md` | Linee guida per Claude Code | Raramente |
 
 ## Workflow (sempre)
@@ -37,6 +39,13 @@ Regole:
 - **Mai pushare su `github` di propria iniziativa.** Si pubblica lì solo quando l'utente autorizza esplicitamente, al momento del rilascio dell'aggiornamento.
 - Un'autorizzazione dell'utente vale solo per l'azione richiesta, non per i push successivi.
 - Non usare `origin`: il remoto si chiama `gitea`.
+
+## README, FAQ e rilascio (stile uguale a CarWeb)
+
+- **`README.md` e `FAQ.md` seguono lo stile di CarWeb**: un file, inglese prima e italiano dopo, ancore `kinginstaller-english` / `kinginstaller-italiano`, riga con download e FAQ in alto, funzioni come punti con titolo in grassetto, novità segnate «(novità della X.Y.Z)». Regole complete in `KingInstaller.md` §6.1 e §6.2.
+- Una domanda degli utenti che si ripete va nella `FAQ.md` (in entrambe le lingue). `FAQ.md` deve essere già su GitHub prima di una release.
+- **Note di rilascio**: formato fisso in `KingInstaller.md` §5 (link di download, link alle FAQ, italiano poi inglese, donazioni in fondo).
+- **Procedura di rilascio** (versione, memoria, note, APK `release` firmato, push, pubblicazione con le API di GitHub, verifica): `KingInstaller.md` §6.3. **Si tocca GitHub solo con il via esplicito dell'utente**; l'APK pubblicato è uno solo e il tag è il numero di versione, perché `UpdateChecker` lo legge così.
 
 ## Memoria di progetto: `PROJECT_MEMORY.md` e archivio
 
