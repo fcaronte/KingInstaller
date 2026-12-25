@@ -1,177 +1,167 @@
----
+<a id="kinginstaller-english"></a>
 
-[🇺🇸 English](#kinginstaller-english) | [🇮🇹 Italiano](#kinginstaller-italiano)
+# KingInstaller: install apps "as Google Play Store"
 
----
+🇮🇹 [Vai alla versione italiana](#kinginstaller-italiano)
 
-# KingInstaller (English)
+**[⬇️ Download the latest release (APK)](https://github.com/fcaronte/KingInstaller/releases/latest)** · **[❓ FAQ](FAQ.md)**
 
-Install packages "as Google Play Store" to work around restrictions! Useful for Android Auto.
+## Overview
 
----
+KingInstaller installs APK files in a way that makes the system (and Android Auto) believe the app comes straight from the official Google Play Store. This helps work around the app visibility restrictions of Android Auto: it is the tool I use to install [CarWeb](https://github.com/fcaronte/CarWeb) and other apps that are not on the Play Store.
 
-## 🚀 What is KingInstaller?
+It works in three steps, from the simplest to the most powerful: the classic method, the Shizuku trick, the Root method (see "Compatibility and recommended workflow" below).
 
-KingInstaller is a utility designed to install APK files in a way that tricks the system (and Android Auto) into thinking the application originated directly from the official Google Play Store, helping bypass specific app visibility restrictions.
+## Main features
 
----
+* **Install "as Play Store":** KingInstaller passes the stock system package installer the two flags that matter (`Installed by: Play Store` and "not from an unknown source"), so Android Auto shows the app.
+* **No more picking KingInstaller by mistake (new in 2.6.3):** KingInstaller opens the system package installer directly, so no chooser gets in the way (Oppo mode excepted), and other apps such as Morphe can always hand APKs to it.
+* **Direct in-app update (new in 2.6.3: the installation starts right away):** the update APK is downloaded inside the app and the system installer opens as soon as it ends.
+* **Clearer Shizuku permission handling (2.6.2):** guided messages when Shizuku is not running, is outdated, or the permission was denied.
+* **Hybrid installation:** direct intents, Shizuku remote `UserService` (**Shizuku-Next**, **Standard Shizuku**, **ShizukuPlus** and **Plus Drop-In**) and Root.
+* **Smart workflow:** the classic method is suggested first, then Shizuku, then Root when needed.
+* **Split APKs (.xapk, .apks, .apkm):** extracts, selects and installs multi-part bundles and OBB expansion files. *Note: this is a convenience installer. Split apps **cannot** be made visible in Android Auto, because a multi-APK bundle can't get the Play Store "Requested by" install source.*
+* **Smart split selection:** pre-selects the right CPU architecture (ABI), screen density (all DPI splits, such as `mdpi`) and system language (`it`, `en`), and deselects the useless languages. One tap on "Select all / Deselect all".
+* **App list reinstaller:** reinstall single and split apps from the in-app package checker list.
+* **App diagnostic checker:** shows how the system sees an installed app (`Installed by` and `Requested by`).
+* **Diagnostic log:** share a full report (device, ROM, install source, logcat) or let the app save a copy in the public `Downloads` folder. Tap the status box to copy it.
+* **Android Auto shortcuts:** a button to jump to Android Auto settings, and a menu entry for XLauncher (an Xposed/LSPosed module that unlocks every Android Auto app), suggested when even Root cannot make an app visible.
+* **Material Design 3** interface in **11 languages**, following the system language.
 
-## ✨ Features & Recent Updates (v2.6.3)
+## Compatibility and recommended workflow
 
-* **No More Picking KingInstaller By Mistake:** KingInstaller opens the system package installer directly, so no chooser gets in the way (Oppo mode excepted), and other apps such as Morphe can always hand APKs to it.
-* **Clearer Shizuku Permission Handling:** Guided messages when Shizuku is not running, outdated, or the permission was denied.
-* **Split APKs Support (.xapk, .apks, .apkm):** Native support for extracting, selecting, and installing multi-part APK bundles and OBB expansion files. *Note: this is a convenience installer — split apps **cannot** be made visible in Android Auto, because a multi-APK bundle can't obtain the Play Store "Requested by" install source.*
-* **Smart Split Selection:** Automatically pre-selects device-compatible CPU architectures (ABIs), display densities (including all DPI resources like `mdpi`), and system language (`it`, `en`), deselecting unnecessary languages. Includes a one-tap "Select All / Deselect All" toggle.
-* **Hybrid Installation Architecture:** Combines direct intents, Shizuku remote `UserService` (supporting **Shizuku-Next**, **Standard Shizuku**, **ShizukuPlus**, and **Plus Drop-In**), and Root execution.
-* **Smart Workflow:** Streamlined installation flow recommending the classic method first, falling back to Shizuku, and utilizing Root as the ultimate solution when needed.
-* **App List Reinstaller:** Reinstall single and split apps directly from the in-app package checker list.
-* **In-App Direct Update:** Automatically downloads update APKs directly in-app and launches installation in a single tap.
-* **Material Design 3 UI:** Modernized interface embracing clean layouts and Material 3 guidelines.
-* **🌍 Multilingual Experience:** KingInstaller supports 11 languages and automatically adapts to the user's preferred system language.
-* **App Diagnostic Checker:** Built-in tool to inspect how the system perceives an installed application.
-* **Diagnostic Log Sharing & Export:** Share a full diagnostic report (device, ROM, install source, logcat) or automatically save a copy to the public `Downloads` folder for easy retrieval.
-* **One-Tap Log Copy:** Tap the status/log box to copy its contents to the clipboard.
-* **Android Auto Settings Shortcut:** Quick shortcut button to jump straight into AA settings.
+To get the best results on different phones and Android versions, go step by step.
 
----
+### Step 1: the classic method (try it first)
 
-## ⚠️ Compatibility & Recommended Installation Workflow
+* **How:** select your APK and tap **Install**, with no switch turned on.
+* On many stock phones and custom ROMs (especially Android 10 to 16) the system installer honors the flags by itself. Always try this first.
 
-To get the best results across different devices and Android versions, follow this progressive approach:
+### Step 2: the Shizuku trick (if step 1 fails)
 
-### 1️⃣ Step 1: The Classic Method (Recommended First)
+* **When:** if the classic installation does not mark the app as coming from the Play Store, or Android Auto rejects it.
+* **Recommended Shizuku:** **[Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next)** by [rushiranpise](https://github.com/rushiranpise): it makes daily use easier because it can **start by itself even without Wi-Fi**.
+* **How:** start Shizuku-Next (or another compatible one: Standard, ShizukuPlus, Plus Drop-In), turn on the **Shizuku Trick** switch in KingInstaller and try again.
+* **Where it works:** Pixel (Android 17 too), Honor, Realme, RedMagic, Xiaomi / POCO / Redmi (MIUI / HyperOS) and many others.
+* **Xiaomi / POCO / Redmi (MIUI / HyperOS):** confirmed working (for example POCO F6 on Android 16). You **MUST turn on these two options in Developer options**, as the Shizuku app itself suggests: **Install via USB** and **USB debugging (Security settings)**.
 
-* **How to use:** Just select your APK and hit **Install** normally (without enabling any switches).
-* On many stock devices and custom ROMs (especially Android 10–16), the system installer handles the spoofing flags automatically. Always try this first.
+### Step 3: the Root method (last resort)
 
-### 2️⃣ Step 2: The Shizuku Trick (If Step 1 fails)
+* **When:** if both the classic method and Shizuku fail because of heavy vendor restrictions.
+* **How:** turn on the **Root Trick** switch and install. KingInstaller uses `su` to start the system package installer **as a privileged shell**, so the Play Store is recorded as the installer *and* the Package Installer stays the initiator.
 
-* **When to use:** If the classic installation doesn't flag the app as coming from the Play Store or Android Auto rejects it.
-* **Recommended Shizuku:** Use **[Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next)** by [rushiranpise](https://github.com/rushiranpise). This fork makes daily use much easier because it can **start automatically even without Wi‑Fi**.
-* **How to use:** Start **Shizuku-Next** (or another compatible Shizuku implementation such as Standard, ShizukuPlus, or Plus Drop-In), enable the **Shizuku Trick** switch in KingInstaller, and try again.
-* **Where Shizuku works:** On Pixel (including Android 17), Honor, Realme, RedMagic, Xiaomi / POCO / Redmi (MIUI/HyperOS), and many other devices.
-* **Xiaomi / POCO / Redmi (MIUI/HyperOS):** Confirmed working (e.g. POCO F6 on Android 16)! To use Shizuku successfully on Xiaomi/MIUI/HyperOS devices, you **MUST enable the following two settings in Developer Options**:
-  1. **Install via USB**
-  2. **USB debugging (Security settings)**
-  *(As recommended by the Shizuku app itself).*
+## Android Auto rules and insights
 
-### 3️⃣ Step 3: The Root Method (Ultimate Fallback)
+Based on a lot of real-world testing:
 
-* **When to use:** If both the classic method and Shizuku fail due to heavy vendor security restrictions.
-* **How to use:** Enable the **Root Trick** switch and install. KingInstaller uses `su` to launch the system package installer **as a privileged shell**, so Play Store is recorded as the installer *and* the Package Installer stays the initiator.
+* **The golden rule and KingInstaller's 2 forced options.** For an app to appear and work in Android Auto (even when it does not meet Google's Play Store criteria):
+  * The 2 forced extras are **not enough** alone: the system's **`Requested by` (initiatingPackageName)** must be the **stock Package Installer** (or the Play Store) and **never** the shell (`com.android.shell`).
+  * That is why KingInstaller **always goes through the stock system package installer** (the confirmation window on screen), and never installs silently or directly from a shell (for example `pm install`): that would register `Requested by: com.android.shell` and Android Auto would reject the app.
+  * The two options passed to the stock installer are:
+    1. `Intent.EXTRA_INSTALLER_PACKAGE_NAME` = `com.android.vending` (`Installed by`: Google Play Store).
+    2. `Intent.EXTRA_NOT_UNKNOWN_SOURCE` = `true` (the package does not come from an unknown source).
+* **Where the classic method works best (Samsung A16 / A17, Pixel A16):** on **Samsung with Android 16 and 17 (One UI)** and **Pixel with Android 16** the system installer honors both flags: `Requested by: Package Installer` and `Installed by: Play Store`.
+* **Where Shizuku excels (A15, A16, A17) and why it fails on Samsung:** on almost all phones with Android 15, 16 and 17 (Pixel, Xiaomi / POCO / Redmi with HyperOS / MIUI, Honor, OnePlus, Realme, Motorola...) Shizuku works well, because the ADB shell (UID 2000) has the rights (`INSTALL_PACKAGES`) to enforce the flags. **On Samsung it fails:** One UI (Knox and `SecPackageInstaller`) strips or ignores the extras when the intent comes from the shell UID. On Samsung A16 / A17 use the **classic method**.
+* **The anomaly on Android 13:** on stock Android 13 with the Google Package Installer, starting the installer as shell (UID 2000) makes `InstallStart` check `REQUEST_INSTALL_PACKAGES`; the shell does not declare it, so it ends at once (`Requesting uid 2000 needs to declare permission...`) and "tapping Install does nothing". On some A13 builds with the March 2023 patch (CVE-2023-21017, bug `A-236687884`) the classic method may also lose the Play Store flag. When both are limited, the **Root method** is the way out.
 
----
+## Support the project
 
-## 🚗 Android Auto Rules & Insights
-
-Based on extensive real-world testing:
-
-* **The Golden Rule & KingInstaller's 2 Forced Options:** For an application to appear and function properly on Android Auto (even if it does not meet Google's strict Play Store distribution criteria):
-  - **The 2 forced extras alone are NOT enough:** The system's **`Requested by` (initiatingPackageName)** must strictly be the **Stock Package Installer** (or Google Play Store) and **never** the shell (`com.android.shell`).
-  - **This is why KingInstaller MUST ALWAYS route through the stock system package installer** (displaying the system confirmation dialog on screen), rather than executing direct or silent background installations via shell (e.g. `pm install`), which would permanently tag `Requested by: com.android.shell` and cause Android Auto to reject the app.
-  - The **two mandatory parameters** passed to the stock installer are:
-    1. `Intent.EXTRA_INSTALLER_PACKAGE_NAME` = `com.android.vending` (Google Play Store attribution for `Installed by`).
-    2. `Intent.EXTRA_NOT_UNKNOWN_SOURCE` = `true` (declares that the package does not originate from untrusted/unknown sources).
-* **Where the Classic Method Works Best (Samsung A16/A17 & Pixel A16):**
-  - On **Samsung devices with Android 16 and 17 (One UI)** as well as **Pixel devices on Android 16**, the **Classic Method** works flawlessly! The system Package Installer honors both forced flags directly from KingInstaller's activity, properly registering `Requested by: Package Installer` and `Installed by: Play Store`.
-* **Where the Shizuku Trick Excels (A15, A16, A17) & Why It Fails on Samsung:**
-  - On **almost all devices running Android 15, 16, and 17** (Pixel, Xiaomi/POCO/Redmi with HyperOS/MIUI, Honor, OnePlus, Realme, Motorola, etc.), the **Shizuku Method** works brilliantly because the ADB Shell identity (UID 2000) possesses privileged rights (`INSTALL_PACKAGES`) to enforce these install flags.
-  - **On Samsung devices, Shizuku fails:** Samsung One UI (Knox & `SecPackageInstaller`) actively strips or ignores the forced extras if the install intent is dispatched from the Shell UID. Therefore, on Samsung A16/A17, users should always use the **Classic Method**.
-* **The Anomaly on Android 13 (Why Shizuku Failed to Open in Tests):**
-  - On **Android 13 stock with Google Package Installer**, launching the installer UI as shell (UID 2000) triggers a strict check in `InstallStart` requiring `REQUEST_INSTALL_PACKAGES`. Because `com.android.shell` lacks this in its manifest, `InstallStart` aborts immediately with `finish()` (`Requesting uid 2000 needs to declare permission...`), giving the impression that "clicking install does nothing".
-  - On certain A13 builds with March 2023 security patches (CVE-2023-21017, Bug `A-236687884`), the Classic method might also have its Play Store flag stripped. When both are restricted on such specific A13 firmware, the **Root Method** is the ultimate working solution.
-
----
-
-## ☕ Support my work
-
-If KingInstaller helped you, consider supporting the project:
+If KingInstaller helped you, you can buy me a coffee:
 * **[Donate via PayPal](https://www.paypal.com/paypalme/FCaronte/4)**
 * **[Buy Me a Coffee](http://buymeacoffee.com/fcaronte)**
 
----
+## Credits
 
-# KingInstaller (Italiano)
+* [Shizuku](https://github.com/RikkaApps/Shizuku) and its forks, in particular **[Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next)** by rushiranpise, recommended for its start without Wi-Fi.
+* KingInstaller is listed in [awesome-shizuku](https://github.com/timschneeb/awesome-shizuku).
 
-Installa pacchetti "come Google Play Store" per aggirare le restrizioni! Utile per Android Auto.
+KingInstaller is not affiliated with or endorsed by Google. Android Auto and Google Play are trademarks of Google LLC.
 
----
+## License
 
-## 🚀 Cos'è KingInstaller?
-
-KingInstaller è un'utilità progettata per installare file APK ingannando il sistema (e Android Auto) facendogli credere che l'applicazione provenga direttamente dal Google Play Store ufficiale, aiutando ad aggirare le specifiche restrizioni di visibilità delle app.
-
----
-
-## ✨ Funzionalità e Ultimi Aggiornamenti (v2.6.3)
-
-* **Basta scegliere KingInstaller per sbaglio:** KingInstaller apre direttamente l'installer di sistema, senza menù di scelta di mezzo (salvo in modalità Oppo), e le altre app, come Morphe, possono sempre passargli gli APK.
-* **Permesso Shizuku più chiaro:** messaggi guidati se Shizuku non è avviato, è obsoleto o il permesso è stato negato.
-* **Supporto File Split APK (.xapk, .apks, .apkm):** Supporto nativo per estrarre, selezionare e installare pacchetti multi-parte e file di espansione OBB. *Nota: è un installer di comodità — le app split **non** possono essere rese visibili in Android Auto, perché un bundle multi-APK non può ottenere l'origine d'installazione "Requested by" del Play Store.*
-* **Selezione Intelligente degli Split:** Pre-seleziona automaticamente l'architettura CPU compatibile (`ABI`), la densità dello schermo (`DENSITY`, inclusi gli split DPI come `mdpi`) e la lingua di sistema (`it`, `en`), deselezionando le lingue inutili. Include un pulsante "Seleziona tutto / Deseleziona tutto".
-* **Architettura di Installazione Ibrida:** Combina intent diretti, `UserService` remoto di Shizuku (con supporto a **Shizuku-Next**, **Shizuku Standard**, **ShizukuPlus** e **Plus Drop-In**) ed esecuzione tramite Root.
-* **Flusso Intelligente:** Processo di installazione ottimizzato che consiglia prima il metodo classico, passando a Shizuku o Root in caso di problemi.
-* **Reinstallazione App dalla Lista:** Reinstalla app singole o split direttamente dalla schermata di verifica dell'installatore.
-* **Aggiornamento Diretto In-App:** Scarica direttamente gli APK di aggiornamento da GitHub e avvia l'installazione in un solo tap.
-* **Interfaccia Material Design 3:** Design moderno basato su linee pulite e linee guida Material 3.
-* **🌍 Esperienza Multilingua:** KingInstaller supporta 11 lingue e adatta automaticamente l'interfaccia alla lingua preferita del sistema.
-* **Diagnostica App Integrata:** Strumento integrato per verificare come il sistema percepisce l'applicazione installata.
-* **Condivisione e Salvataggio Log Diagnostico:** Condividi un report completo o salvalo automaticamente nella cartella pubblica `Download` per un facile recupero.
-* **Copia Log con un Tocco:** Tocca il riquadro di stato/log per copiarne il contenuto negli appunti.
-* **Scorciatoia Impostazioni Android Auto:** Pulsante rapido per accedere direttamente alle impostazioni di AA.
+This project is licensed under the **GNU General Public License v3.0**: see the [LICENSE](LICENSE) file.
 
 ---
 
-## ⚠️ Compatibilità e Flusso di Installazione Consigliato
+<a id="kinginstaller-italiano"></a>
 
-Per ottenere i risultati migliori su diversi dispositivi e versioni Android, segui questo approccio progressivo:
+# KingInstaller: installa le app «come Google Play Store»
 
-### 1️⃣ Passo 1: Il Metodo Classico (Consigliato per primo)
+🇬🇧 [Go to the English version](#kinginstaller-english)
 
-* **Come usarlo:** Seleziona semplicemente il tuo APK e premi **Installa** normalmente (senza attivare alcunché).
-* Su molti dispositivi stock e custom ROM (specialmente Android 10–16), il programma di installazione gestisce i flag di spoofing automaticamente. Prova sempre prima questo.
+**[⬇️ Scarica l'ultima versione (APK)](https://github.com/fcaronte/KingInstaller/releases/latest)** · **[❓ Domande frequenti](FAQ.md#domande-frequenti)**
 
-### 2️⃣ Passo 2: Il Trucco Shizuku (Se il Passo 1 fallisce)
+## Panoramica
 
-* **Quando usarlo:** Se l'installazione classica non contrassegna l'app come proveniente dal Play Store o se Android Auto la rifiuta.
-* **Shizuku consigliato:** Usa **[Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next)** di [rushiranpise](https://github.com/rushiranpise). Questo fork rende la vita più facile perché supporta **l'avvio automatico anche senza Wi‑Fi**.
-* **Come usarlo:** Avvia **Shizuku-Next** (oppure un'altra implementazione compatibile come Standard, ShizukuPlus o Plus Drop-In), attiva l'interruttore **Shizuku** in KingInstaller e riprova.
-* **Dove Shizuku funziona:** Su Pixel (anche Android 17), Honor, Realme, RedMagic, Xiaomi / POCO / Redmi (MIUI/HyperOS) e molti altri dispositivi.
-* **Xiaomi / POCO / Redmi (MIUI/HyperOS):** Confermato e funzionante (es. POCO F6 con Android 16)! Per far funzionare Shizuku su dispositivi Xiaomi/MIUI/HyperOS **è NECESSARIO abilitare queste due opzioni nelle Opzioni Sviluppatore**:
-  1. **Installa tramite USB**
-  2. **Debug USB (Impostazioni di sicurezza)**
-  *(Come suggerito anche dall'app Shizuku stessa).*
+KingInstaller installa i file APK in modo da far credere al sistema (e ad Android Auto) che l'app arrivi direttamente dal Google Play Store ufficiale. Serve ad aggirare le restrizioni sulla visibilità delle app di Android Auto: è lo strumento che uso per installare [CarWeb](https://github.com/fcaronte/CarWeb) e altre app che non sono sul Play Store.
 
-### 3️⃣ Passo 3: Il Metodo Root (Soluzione di riserva estrema)
+Si procede in tre passi, dal più semplice al più potente: il metodo classico, il trucco Shizuku, il metodo Root (vedi «Compatibilità e flusso consigliato» sotto).
 
-* **Quando usarlo:** Se sia il metodo classico che Shizuku falliscono per restrizioni estreme del produttore.
-* **Come usarlo:** Attiva l'interruttore **Root** e installa. KingInstaller usa `su` per lanciare il package installer di sistema **come shell privilegiata**, così il Play Store viene registrato come installer *e* il Package Installer resta l'iniziatore.
+## Funzioni principali
 
----
+* **Installa «come Play Store»:** KingInstaller passa all'installer di sistema le due opzioni che contano (`Installed by: Play Store` e «non da origine sconosciuta»), così Android Auto mostra l'app.
+* **Basta scegliere KingInstaller per sbaglio (novità della 2.6.3):** KingInstaller apre direttamente l'installer di sistema, senza menù di scelta di mezzo (salvo in modalità Oppo), e le altre app, come Morphe, possono sempre passargli gli APK.
+* **Aggiornamento diretto nell'app (novità della 2.6.3: l'installazione parte subito):** l'APK di aggiornamento si scarica dentro l'app e, finito il download, si apre l'installer di sistema.
+* **Permesso Shizuku più chiaro (2.6.2):** messaggi guidati se Shizuku non è avviato, è obsoleto o il permesso è stato negato.
+* **Installazione ibrida:** intent diretti, `UserService` remoto di Shizuku (**Shizuku-Next**, **Shizuku Standard**, **ShizukuPlus** e **Plus Drop-In**) e Root.
+* **Flusso intelligente:** prima si consiglia il metodo classico, poi Shizuku, poi Root se serve.
+* **File split (.xapk, .apks, .apkm):** estrae, seleziona e installa pacchetti multi-parte e file di espansione OBB. *Nota: è un installer di comodità. Le app split **non** possono essere rese visibili in Android Auto, perché un bundle multi-APK non può ottenere l'origine d'installazione «Requested by» del Play Store.*
+* **Selezione intelligente degli split:** pre-seleziona l'architettura CPU giusta (ABI), la densità dello schermo (tutti gli split DPI, come `mdpi`) e la lingua di sistema (`it`, `en`), deselezionando le lingue inutili. Un tocco su «Seleziona tutto / Deseleziona tutto».
+* **Reinstallazione dalla lista app:** reinstalla app singole o split dalla schermata di verifica dei pacchetti.
+* **Diagnostica app integrata:** mostra come il sistema vede un'app installata (`Installed by` e `Requested by`).
+* **Registro diagnostico:** condividi un report completo (dispositivo, ROM, origine d'installazione, logcat) o fai salvare una copia nella cartella pubblica `Download`. Tocca il riquadro di stato per copiarlo.
+* **Scorciatoie per Android Auto:** un pulsante per aprire le impostazioni di Android Auto e una voce di menù per XLauncher (un modulo Xposed/LSPosed che sblocca tutte le app di Android Auto), consigliato quando nemmeno Root riesce a rendere visibile un'app.
+* Interfaccia **Material Design 3** in **11 lingue**, che segue la lingua del sistema.
 
-## 🚗 Regole e Consigli per Android Auto
+## Compatibilità e flusso consigliato
 
-Basato su test approfonditi:
+Per ottenere i risultati migliori su telefoni e versioni di Android diversi, procedi un passo alla volta.
 
-* **La Regola d'Oro e le 2 Forzature di King per Android Auto:** Affinché un'applicazione compaia e funzioni in Android Auto (anche quando non rispetta i rigidi criteri di approvazione di Google):
-  - **Le sole 2 opzioni forzate NON bastano da sole:** Il parametro di sistema **`Requested by` (initiatingPackageName)** DEVE essere tassativamente il **Package Installer di sistema** (o Google Play Store) e **mai** la shell (`com.android.shell`).
-  - **Per questo motivo KingInstaller DEVE SEMPRE passare dall'installatore pacchetti stock** (mostrando il relativo dialog di conferma a schermo) e **non** può effettuare installazioni silenziose o dirette via shell (come `pm install`), le quali marchierebbero inesorabilmente `Requested by: com.android.shell`, portando al rifiuto immediato da parte di Android Auto.
-  - Le **due forzature fondamentali** passate all'installatore stock sono:
-    1. `Intent.EXTRA_INSTALLER_PACKAGE_NAME` = `com.android.vending` (attribuzione al Google Play Store per `Installed by`).
-    2. `Intent.EXTRA_NOT_UNKNOWN_SOURCE` = `true` (dichiara al sistema che l'app non proviene da origini sconosciute/untrusted).
-* **Dove il Metodo Classico Funziona al Meglio (Samsung A16/A17 e Pixel A16):**
-  - Sui dispositivi **Samsung con Android 16 e 17 (One UI)** e sui **Pixel con Android 16**, il **Metodo Classico** funziona alla perfezione! Il Package Installer di sistema recepisce e onora direttamente le due forzature inviate dall'activity di KingInstaller, registrando sia `Requested by: Package Installer` sia `Installed by: Play Store`.
-* **Dove Shizuku Eccelle (A15, A16, A17) e Perché Fallisce sui Samsung:**
-  - Su **quasi tutti i dispositivi con Android 15, 16 e 17** (Pixel, Xiaomi/POCO/Redmi con HyperOS/MIUI, Honor, OnePlus, Realme, Motorola, ecc.), il **Metodo Shizuku** funziona alla grande perché l'identità Shell ADB (UID 2000) possiede i permessi per imporre queste forzature senza filtri.
-  - **Sui dispositivi Samsung, Shizuku fallisce:** Samsung One UI (Knox e `SecPackageInstaller`) blocca o ignora le forzature se l'intent proviene dall'UID Shell. Sui Samsung con A16/A17, quindi, il metodo da utilizzare è sempre quello **Classico**.
-* **Il Caso Anomalo di Android 13 (Perché Shizuku non si avviava nei test):**
-  - Su **Android 13 stock con Google Package Installer**, l'avvio della schermata come shell (UID 2000) attiva un controllo restrittivo in `InstallStart` che richiede `REQUEST_INSTALL_PACKAGES`. Non avendolo a manifest, `InstallStart` termina all'istante con `finish()` (`Requesting uid 2000 needs to declare permission...`), dando la sensazione che "cliccando su installa non si avvii nulla".
-  - Su alcune build A13 con patch di sicurezza di Marzo 2023 (CVE-2023-21017, Bug `A-236687884`), anche il Metodo Classico può vedersi rimosso l'extra Play Store. Se su un firmware A13 entrambi i metodi risultano limitati, il **Metodo Root** è l'unica via garantita.
+### Passo 1: il metodo classico (provalo per primo)
 
----
+* **Come:** seleziona l'APK e tocca **Installa**, senza attivare nessun interruttore.
+* Su molti telefoni stock e custom ROM (soprattutto Android 10–16) l'installer di sistema rispetta le opzioni da solo. Prova sempre prima questo.
 
-## ☕ Supporta il mio lavoro
+### Passo 2: il trucco Shizuku (se il passo 1 fallisce)
 
-Se KingInstaller ti è stato utile, considera l'idea di supportare il progetto:
+* **Quando:** se l'installazione classica non segna l'app come proveniente dal Play Store, o Android Auto la rifiuta.
+* **Shizuku consigliato:** **[Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next)** di [rushiranpise](https://github.com/rushiranpise): rende l'uso di ogni giorno più facile perché può **partire da solo anche senza Wi-Fi**.
+* **Come:** avvia Shizuku-Next (o un'altra versione compatibile: Standard, ShizukuPlus, Plus Drop-In), attiva l'interruttore **Shizuku** in KingInstaller e riprova.
+* **Dove funziona:** Pixel (anche Android 17), Honor, Realme, RedMagic, Xiaomi / POCO / Redmi (MIUI / HyperOS) e molti altri.
+* **Xiaomi / POCO / Redmi (MIUI / HyperOS):** confermato funzionante (per esempio POCO F6 con Android 16). **DEVI attivare queste due opzioni nelle Opzioni sviluppatore**, come suggerisce anche l'app Shizuku: **Installa tramite USB** e **Debug USB (Impostazioni di sicurezza)**.
+
+### Passo 3: il metodo Root (ultima risorsa)
+
+* **Quando:** se sia il metodo classico sia Shizuku falliscono per forti restrizioni del produttore.
+* **Come:** attiva l'interruttore **Root** e installa. KingInstaller usa `su` per avviare l'installer di sistema **come shell privilegiata**, così il Play Store risulta l'installer *e* il Package Installer resta l'iniziatore.
+
+## Regole e consigli per Android Auto
+
+Basato su molti test reali:
+
+* **La regola d'oro e le 2 opzioni forzate di KingInstaller.** Perché un'app compaia e funzioni in Android Auto (anche se non rispetta i criteri del Play Store di Google):
+  * Le 2 opzioni forzate **da sole non bastano**: il campo **`Requested by` (initiatingPackageName)** deve essere il **Package Installer di sistema** (o il Play Store) e **mai** la shell (`com.android.shell`).
+  * Per questo KingInstaller **passa sempre dall'installer di sistema** (la finestra di conferma a schermo) e non installa mai in silenzio né direttamente da una shell (per esempio `pm install`): risulterebbe `Requested by: com.android.shell` e Android Auto rifiuterebbe l'app.
+  * Le due opzioni passate all'installer di sistema sono:
+    1. `Intent.EXTRA_INSTALLER_PACKAGE_NAME` = `com.android.vending` (`Installed by`: Google Play Store).
+    2. `Intent.EXTRA_NOT_UNKNOWN_SOURCE` = `true` (il pacchetto non viene da un'origine sconosciuta).
+* **Dove il metodo classico funziona meglio (Samsung A16 / A17, Pixel A16):** su **Samsung con Android 16 e 17 (One UI)** e **Pixel con Android 16** l'installer di sistema rispetta entrambe le opzioni: `Requested by: Package Installer` e `Installed by: Play Store`.
+* **Dove Shizuku eccelle (A15, A16, A17) e perché fallisce sui Samsung:** su quasi tutti i telefoni con Android 15, 16 e 17 (Pixel, Xiaomi / POCO / Redmi con HyperOS / MIUI, Honor, OnePlus, Realme, Motorola...) Shizuku funziona bene, perché la shell ADB (UID 2000) ha i permessi (`INSTALL_PACKAGES`) per imporre le opzioni. **Sui Samsung fallisce:** One UI (Knox e `SecPackageInstaller`) toglie o ignora gli extra quando l'intent arriva dall'UID shell. Sui Samsung con A16 / A17 usa il **metodo classico**.
+* **Il caso anomalo di Android 13:** su Android 13 stock con il Package Installer di Google, avviare l'installer come shell (UID 2000) fa controllare a `InstallStart` il permesso `REQUEST_INSTALL_PACKAGES`; la shell non lo dichiara, quindi termina subito (`Requesting uid 2000 needs to declare permission...`) e «tocco Installa e non succede niente». Su alcune build A13 con la patch di marzo 2023 (CVE-2023-21017, bug `A-236687884`) anche il metodo classico può perdere l'opzione del Play Store. Quando entrambi sono limitati, la via d'uscita è il **metodo Root**.
+
+## Supporta il progetto
+
+Se KingInstaller ti è stato utile, puoi offrirmi un caffè:
 * **[Dona via PayPal](https://www.paypal.com/paypalme/FCaronte/4)**
 * **[Offrimi un caffè (Buy Me a Coffee)](http://buymeacoffee.com/fcaronte)**
+
+## Crediti
+
+* [Shizuku](https://github.com/RikkaApps/Shizuku) e i suoi fork, in particolare **[Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next)** di rushiranpise, consigliato per l'avvio senza Wi-Fi.
+* KingInstaller è nella lista [awesome-shizuku](https://github.com/timschneeb/awesome-shizuku).
+
+KingInstaller non è affiliato né approvato da Google. Android Auto e Google Play sono marchi di Google LLC.
+
+## Licenza
+
+Questo progetto è sotto la **GNU General Public License v3.0**: vedi il file [LICENSE](LICENSE).
