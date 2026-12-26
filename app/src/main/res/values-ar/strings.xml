@@ -118,4 +118,7 @@
     <string name="select_all">تحديد الكل</string>
     <string name="deselect_all">إلغاء تحديد الكل</string>
     <string name="not_aa_classic_message">تم تثبيت التطبيق بالطريقة التقليدية، ولكنه قد غير متوافق مع Android Auto. هل تريد تجربة التثبيت باستخدام Shizuku أو Root؟</string>
+    <string name="action_faq">فتح الأسئلة الشائعة</string>
+    <string name="action_carweb">جرّب CarWeb (الوضع المباشر)</string>
+    <string name="try_carweb_hint">ما زال لا يعمل على هذا الهاتف؟ جرّب CarWeb في الوضع المباشر الذي لا يحتاج إلى مثبّت: القائمة ⋮ > جرّب CarWeb.</string>
 </resources>

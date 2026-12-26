@@ -118,4 +118,7 @@
     <string name="select_all">Tout sélectionner</string>
     <string name="deselect_all">Tout désélectionner</string>
     <string name="not_aa_classic_message">L\'application a été installée avec la méthode Classique, mais n\'est peut-être pas compatible avec Android Auto. Souhaitez-vous essayer d\'installer avec Shizuku ou Root ?</string>
+    <string name="action_faq">Ouvrir la FAQ</string>
+    <string name="action_carweb">Essayer CarWeb (mode direct)</string>
+    <string name="try_carweb_hint">Ça ne marche toujours pas sur ce téléphone ? Essayez CarWeb en mode direct, qui n\'a pas besoin d\'installeur : menu ⋮ > Essayer CarWeb.</string>
 </resources>

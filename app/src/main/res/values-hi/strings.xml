@@ -118,4 +118,7 @@
     <string name="select_all">सभी चुनें</string>
     <string name="deselect_all">सभी अचयनित करें</string>
     <string name="not_aa_classic_message">ऐप को Classic तरीके से इंस्टॉल किया गया है, लेकिन यह Android Auto के साथ संगत नहीं हो सकता है। क्या आप Shizuku या Root के साथ इंस्टॉल करने का प्रयास करना चाहते हैं?</string>
+    <string name="action_faq">FAQ खोलें</string>
+    <string name="action_carweb">CarWeb आज़माएँ (डायरेक्ट मोड)</string>
+    <string name="try_carweb_hint">इस फ़ोन पर अब भी नहीं चल रहा? CarWeb को डायरेक्ट मोड में आज़माएँ, जिसे किसी इंस्टॉलर की ज़रूरत नहीं: मेनू ⋮ > CarWeb आज़माएँ।</string>
 </resources>

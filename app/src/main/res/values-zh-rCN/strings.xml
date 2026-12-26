@@ -118,4 +118,7 @@
     <string name="select_all">全选</string>
     <string name="deselect_all">取消全选</string>
     <string name="not_aa_classic_message">该应用使用经典方式安装，但可能与 Android Auto 不兼容。您是否要尝试使用 Shizuku 或 Root 安装？</string>
+    <string name="action_faq">打开常见问题</string>
+    <string name="action_carweb">试试 CarWeb（直连模式）</string>
+    <string name="try_carweb_hint">在这部手机上仍然不行？试试 CarWeb 的直连模式，它不需要安装器：菜单 ⋮ > 试试 CarWeb。</string>
 </resources>

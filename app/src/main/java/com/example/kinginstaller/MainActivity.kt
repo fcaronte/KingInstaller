@@ -291,7 +291,7 @@ class MainActivity : AppCompatActivity() {
             if (isGooglePackageExist) {
                 tvStatus.setText(R.string.google_package_installer_is_installed)
             } else {
-                tvStatus.setText(R.string.missing_google_package_installer)
+                tvStatus.text = getString(R.string.missing_google_package_installer) + "\n\n" + getString(R.string.try_carweb_hint)
             }
         }
 
@@ -401,7 +401,7 @@ class MainActivity : AppCompatActivity() {
                     findViewById<TextView>(R.id.textViewError).text = getString(R.string.error_occurred, e.toString())
                 }
             } else {
-                findViewById<TextView>(R.id.textViewError).setText(R.string.missing_google_package_installer)
+                findViewById<TextView>(R.id.textViewError).text = getString(R.string.missing_google_package_installer) + "\n\n" + getString(R.string.try_carweb_hint)
             }
         }
 
@@ -738,6 +738,8 @@ class MainActivity : AppCompatActivity() {
             R.id.action_download_shizuku_next -> "https://github.com/rushiranpise/Shizuku-Next/releases"
             R.id.action_xlauncher -> { openXLauncher(); return true }
             R.id.action_readme -> "https://github.com/fcaronte/KingInstaller/blob/master/README.md"
+            R.id.action_faq -> "https://github.com/fcaronte/KingInstaller/blob/master/FAQ.md"
+            R.id.action_carweb -> "https://github.com/fcaronte/CarWeb/releases/latest"
             R.id.action_change_language -> {
                 openAppLanguageSettings()
                 return true
@@ -795,7 +797,7 @@ class MainActivity : AppCompatActivity() {
     private fun promptNotCompatibleAfterShizuku(packageName: String) {
         val builder = MaterialAlertDialogBuilder(this)
             .setTitle(R.string.not_aa_title)
-            .setMessage(R.string.not_aa_message)
+            .setMessage(getString(R.string.not_aa_message) + "\n\n" + getString(R.string.try_carweb_hint))
             .setPositiveButton(R.string.try_classic) { _, _ -> retryWithClassic() }
             .setNegativeButton(android.R.string.cancel, null)
         if (RootUtils.isDeviceRooted) {

@@ -117,4 +117,7 @@
     <string name="select_all">Выбрать все</string>
     <string name="deselect_all">Отменить все</string>
     <string name="not_aa_classic_message">Приложение было установлено классическим методом, но может быть несовместимо с Android Auto. Хотите попробовать установить через Shizuku или Root?</string>
+    <string name="action_faq">Открыть FAQ</string>
+    <string name="action_carweb">Попробовать CarWeb (прямой режим)</string>
+    <string name="try_carweb_hint">На этом телефоне всё ещё не работает? Попробуйте CarWeb в прямом режиме, ему не нужен установщик: меню ⋮ > Попробовать CarWeb.</string>
 </resources>

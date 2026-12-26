@@ -22,6 +22,12 @@
         android:id="@+id/action_readme"
         android:title="@string/action_readme"/>
     <item
+        android:id="@+id/action_faq"
+        android:title="@string/action_faq"/>
+    <item
+        android:id="@+id/action_carweb"
+        android:title="@string/action_carweb"/>
+    <item
         android:id="@+id/action_change_language"
         android:title="@string/action_change_language"
         android:icon="@android:drawable/ic_menu_manage"/>

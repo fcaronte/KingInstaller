@@ -119,4 +119,7 @@
     <string name="select_all">Összes kijelölése</string>
     <string name="deselect_all">Kijelölések törlése</string>
     <string name="not_aa_classic_message">Az alkalmazás a Klasszikus módszerrel lett telepítve, de lehet, hogy nem kompatibilis az Android Auto-val. Szeretnéd megpróbálni a telepítést Shizuku vagy Root segítségével?</string>
+    <string name="action_faq">GYIK megnyitása</string>
+    <string name="action_carweb">CarWeb kipróbálása (közvetlen mód)</string>
+    <string name="try_carweb_hint">Még mindig nem működik ezen a telefonon? Próbáld ki a CarWebet közvetlen módban, ehhez nem kell telepítő: menü ⋮ > CarWeb kipróbálása.</string>
 </resources>

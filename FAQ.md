@@ -43,6 +43,9 @@ No. KingInstaller installs them (with the right CPU, density and languages pre-s
 **KingInstaller appears in the "Open with" list during an installation, or another app (for example Morphe) cannot open it.**
 Update to **2.6.3** or later: KingInstaller now opens the system installer directly, so no chooser appears and other apps can always hand APKs to it.
 
+**No method works on my phone (for example a Vivo, or a phone without the Google package installer).**
+KingInstaller relies on the system installer of Google; some phones do not have it and none of the three methods can work there. In that case, if what you want is to use web pages or apps on the car screen, try [CarWeb](https://github.com/fcaronte/CarWeb/releases/latest) in **direct mode**: it does not use KingInstaller or the Android Auto "unlocking", because it takes the place of Android Auto and talks to the car itself. The menu ⋮ of KingInstaller has a "Try CarWeb" entry that opens its page.
+
 **How do I update KingInstaller?**
 The app checks for updates by itself: it downloads the new APK inside the app and the installation starts right away. You can also take it from the [releases page](https://github.com/fcaronte/KingInstaller/releases/latest).
 
@@ -91,6 +94,9 @@ No. KingInstaller le installa (con CPU, densità e lingue giuste già selezionat
 
 **KingInstaller compare nell'elenco «Apri con» durante un'installazione, o un'altra app (per esempio Morphe) non riesce ad aprirlo.**
 Aggiorna alla **2.6.3** o successiva: KingInstaller ora apre direttamente l'installer di sistema, quindi non compare nessun menù di scelta e le altre app possono sempre passargli gli APK.
+
+**Sul mio telefono non funziona nessun metodo (per esempio un Vivo, o un telefono senza il gestore pacchetti di Google).**
+KingInstaller si appoggia all'installer di sistema di Google; alcuni telefoni non ce l'hanno e lì nessuno dei tre metodi può funzionare. In quel caso, se ti serve usare pagine web o app sullo schermo dell'auto, prova [CarWeb](https://github.com/fcaronte/CarWeb/releases/latest) in **modalità diretta**: non usa KingInstaller né lo «sblocco» di Android Auto, perché prende il posto di Android Auto e parla da solo con l'auto. Nel menu ⋮ di KingInstaller c'è la voce «Prova CarWeb» che ne apre la pagina.
 
 **Come aggiorno KingInstaller?**
 L'app controlla da sola gli aggiornamenti: scarica il nuovo APK dentro l'app e l'installazione parte subito. Puoi anche prenderlo dalla [pagina delle release](https://github.com/fcaronte/KingInstaller/releases/latest).
