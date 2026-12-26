@@ -1,5 +1,21 @@
 # Project Memory
 
+## v2.6.4
+
+### 🇺🇸 English
+
+**Fixes & Improvements**
+- **FAQ in the ⋮ menu**: new "Open FAQ" entry (FAQ.md on GitHub, `master`).
+- **CarWeb for phones where no method works** (e.g. Vivo, no Google package installer): new "Try CarWeb (direct mode)" entry in the ⋮ menu (opens the latest CarWeb release) and a hint with the same text under the missing-installer warning and in the "Shizuku method did not work" dialog (`try_carweb_hint`, 11 languages). The code only knows "no Google installer" and "Shizuku did not set the installer"; there is no check that says "nothing works here", so the hint is an invitation, not a verdict.
+- FAQ: new question "No method works on my phone".
+
+### 🇮🇹 Italiano
+
+**Correzioni e miglioramenti**
+- **FAQ nel menu ⋮**: nuova voce «Apri FAQ» (FAQ.md su GitHub, `master`).
+- **CarWeb per i telefoni dove non funziona nessun metodo** (es. Vivo, senza il gestore pacchetti di Google): nuova voce «Prova CarWeb (modalità diretta)» nel menu ⋮ (apre l'ultima release di CarWeb) e un suggerimento con lo stesso testo sotto l'avviso «manca il gestore pacchetti» e nella finestra «il metodo Shizuku non ha funzionato» (`try_carweb_hint`, 11 lingue). Il codice sa solo «manca l'installer di Google» e «Shizuku non ha impostato l'installer»; non c'è un controllo che dica «qui non funziona niente»: il suggerimento è un invito, non un verdetto.
+- FAQ: nuova domanda «Sul mio telefono non funziona nessun metodo».
+
 ## v2.6.3
 
 ### 🇺🇸 English

@@ -15,6 +15,7 @@ It works in three steps, from the simplest to the most powerful: the classic met
 ## Main features
 
 * **Install "as Play Store":** KingInstaller passes the stock system package installer the two flags that matter (`Installed by: Play Store` and "not from an unknown source"), so Android Auto shows the app.
+* **FAQ and CarWeb in the ⋮ menu (new in 2.6.4):** "Open FAQ" opens the frequently asked questions; "Try CarWeb (direct mode)" is for phones where no method works (for example without the Google package installer), because CarWeb in direct mode needs no installer.
 * **No more picking KingInstaller by mistake (new in 2.6.3):** KingInstaller opens the system package installer directly, so no chooser gets in the way (Oppo mode excepted), and other apps such as Morphe can always hand APKs to it.
 * **Direct in-app update (new in 2.6.3: the installation starts right away):** the update APK is downloaded inside the app and the system installer opens as soon as it ends.
 * **Clearer Shizuku permission handling (2.6.2):** guided messages when Shizuku is not running, is outdated, or the permission was denied.
@@ -100,6 +101,7 @@ Si procede in tre passi, dal più semplice al più potente: il metodo classico, 
 ## Funzioni principali
 
 * **Installa «come Play Store»:** KingInstaller passa all'installer di sistema le due opzioni che contano (`Installed by: Play Store` e «non da origine sconosciuta»), così Android Auto mostra l'app.
+* **FAQ e CarWeb nel menu ⋮ (novità della 2.6.4):** «Apri FAQ» apre le domande frequenti; «Prova CarWeb (modalità diretta)» serve sui telefoni dove non funziona nessun metodo (per esempio senza il gestore pacchetti di Google), perché CarWeb in modalità diretta non usa nessun installer.
 * **Basta scegliere KingInstaller per sbaglio (novità della 2.6.3):** KingInstaller apre direttamente l'installer di sistema, senza menù di scelta di mezzo (salvo in modalità Oppo), e le altre app, come Morphe, possono sempre passargli gli APK.
 * **Aggiornamento diretto nell'app (novità della 2.6.3: l'installazione parte subito):** l'APK di aggiornamento si scarica dentro l'app e, finito il download, si apre l'installer di sistema.
 * **Permesso Shizuku più chiaro (2.6.2):** messaggi guidati se Shizuku non è avviato, è obsoleto o il permesso è stato negato.

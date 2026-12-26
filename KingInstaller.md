@@ -75,7 +75,7 @@ Per fare in modo che le applicazioni di terze parti (es. **AABrowser**) vengano 
 ---
 
 ## 2. Current Status & Milestone
-- **Versione Attuale**: v2.6.3 (versionCode 16)
+- **Versione Attuale**: v2.6.4 (versionCode 17)
 - **Funzionalità Implementate**:
   - Architettura di installazione ibrida (Classico / Shizuku / Root).
   - Integrazione Shizuku / Shizuku Next / ShizukuPlus / Shizuku Next v14.0.33-next via Binder IPC e query manifest estese (`moe.shizuku.manager`, `rikka.shizuku`, `moe.shizuku.manager.dev`, `moe.shizuku.privileged.api`).
