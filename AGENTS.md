@@ -45,6 +45,7 @@ Regole:
 - **`README.md` e `FAQ.md` seguono lo stile di CarWeb**: un file, inglese prima e italiano dopo, ancore `kinginstaller-english` / `kinginstaller-italiano`, riga con download e FAQ in alto, funzioni come punti con titolo in grassetto, novità segnate «(novità della X.Y.Z)». Regole complete in `KingInstaller.md` §6.1 e §6.2.
 - Una domanda degli utenti che si ripete va nella `FAQ.md` (in entrambe le lingue). `FAQ.md` deve essere già su GitHub prima di una release.
 - **Note di rilascio**: formato fisso in `KingInstaller.md` §5 (link di download, link alle FAQ, italiano poi inglese, donazioni in fondo).
+- **Cartella `Release/`** (fuori dal repo, `/mnt/Code-Server/Progetti/Release/`): tutta in comune con CarWeb, senza sottocartelle: APK di prova e di rilascio (`KingInstaller-v<versione>.apk`, stesso nome, sovrascrivendo) e note di rilascio; a rilascio fatto la ripulisce l'utente. Niente di personale, mai chiavi.
 - **Procedura di rilascio** (versione, memoria, note, APK `release` firmato, push, pubblicazione con le API di GitHub, verifica): `KingInstaller.md` §6.3. **Si tocca GitHub solo con il via esplicito dell'utente**; l'APK pubblicato è uno solo e il tag è il numero di versione, perché `UpdateChecker` lo legge così.
 
 ## Memoria di progetto: `PROJECT_MEMORY.md` e archivio

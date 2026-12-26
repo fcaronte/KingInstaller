@@ -29,5 +29,6 @@ MIUI ignora gli extra dell'intent, quindi la correzione dell'installer avviene *
 
 ## README, FAQ e rilascio
 - `README.md` e `FAQ.md`: stile di CarWeb (inglese poi italiano, ancore `kinginstaller-english` / `kinginstaller-italiano`). Una domanda che si ripete va nella `FAQ.md`, nelle due lingue. Regole in `KingInstaller.md` §6.1–6.2.
+- APK di prova/rilascio e note di rilascio vanno in `/mnt/Code-Server/Progetti/Release/` (fuori dal repo, in comune con CarWeb; i file si distinguono dal nome; si svuota a rilascio fatto): APK `KingInstaller-v<versione>.apk` con lo stesso nome, sovrascrivendo; note `RELEASE-NOTES-<versione>.md`.
 - Note di rilascio: formato in `KingInstaller.md` §5; procedura di pubblicazione in §6.3. **GitHub solo con il via esplicito dell'utente**; push automatico solo su `gitea` (ramo `master`).
 
