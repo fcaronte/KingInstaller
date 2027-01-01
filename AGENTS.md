@@ -52,8 +52,8 @@ Regole:
 
 Regole obbligatorie per chi modifica la memoria:
 
-1. **Limite: 100.000 caratteri** per `PROJECT_MEMORY.md` (conteggio dei caratteri del file, non dei byte).
-2. Quando aggiungi una voce e il file **supererebbe 100.000 caratteri**, prima sposta le versioni più vecchie in fondo a `PROJECT_MEMORY_ARCHIVE.md`, in modo che `PROJECT_MEMORY.md` torni sotto il limite.
+1. **Limite: 25.000 caratteri** per `PROJECT_MEMORY.md` (conteggio dei caratteri del file, non dei byte).
+2. Quando aggiungi una voce e il file **supererebbe 25.000 caratteri**, prima sposta le versioni più vecchie in fondo a `PROJECT_MEMORY_ARCHIVE.md`, in modo che `PROJECT_MEMORY.md` torni sotto il limite.
 3. Le sezioni di versione vanno spostate **intere**, senza riscriverle, a partire dalla più vecchia.
 4. In `PROJECT_MEMORY_ARCHIVE.md` le versioni restano in ordine decrescente, con la più recente in cima alla sezione archiviata.
 5. Verifica il limite con `wc -m PROJECT_MEMORY.md` prima del commit.

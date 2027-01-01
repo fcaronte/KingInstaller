@@ -162,7 +162,7 @@ Se ti piace usare l'applicazione e desideri supportare lo sviluppo, puoi farlo t
 ### 6.3 Come si pubblica una release (stessa via di CarWeb; solo con il via esplicito dell'utente)
 Senza `gh`: bastano `git` e Python. Il ramo è `master`, i remoti `gitea` (sempre) e `github` (solo con il via).
 1. **Versione**: `app/build.gradle` (`versionCode` +1, `versionName` nuovo); aggiornare le etichette «novità della…» del README e le versioni citate in questo file (§2, §4).
-2. **Memoria**: nuova voce in testa a `PROJECT_MEMORY.md` (inglese poi italiano, come le altre; limite 100.000 caratteri, vedi `AGENTS.md`).
+2. **Memoria**: nuova voce in testa a `PROJECT_MEMORY.md` (inglese poi italiano, come le altre; limite 25.000 caratteri, vedi `AGENTS.md`).
 3. **Note di GitHub**: formato di §5 (download, FAQ, italiano, inglese, donazioni), nel file `/mnt/Code-Server/Progetti/Release/RELEASE-NOTES-<versione>.md` (fuori dal repo), pronto da incollare.
 4. **Controlli**: `./gradlew :app:compileDebugKotlin --offline` e `./gradlew :app:assembleRelease --offline`; l'APK è `app/build/outputs/apk/release/KingInstaller-v<versione>.apk` (da copiare in `/mnt/Code-Server/Progetti/Release/` con lo stesso nome, per le prove e per la pubblicazione), **firmato con la chiave del progetto** (`signing.properties`, mai stampato né versionato); controllare con `apksigner verify --print-certs`. L'aggiornamento in-app (`UpdateChecker`) legge `releases/latest`, prende `tag_name` (senza `v`) e il primo asset che finisce in `.apk`: **il tag deve essere il numero di versione, l'asset uno solo**.
 5. **Commit e push**: `git push gitea master`; poi, solo con il via, `git push github master` (mai forzato).
